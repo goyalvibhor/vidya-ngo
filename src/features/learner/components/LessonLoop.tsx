@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { db, type ChildProfile } from '../../../lib/db'
 import { pushSync } from '../../../lib/sync'
-import { LETTER_LESSONS } from '../content/letter-level'
+import { getCachedReadingBundle, onBundleChange, setLessonBundleActive } from '../content/bundleManager'
+import { DEFAULT_READING_LEVEL_ID, type LessonContent, type ReadingBundle } from '../content/reading-bundles'
 import LessonCard from './LessonCard'
 
 interface Props {
@@ -16,17 +17,25 @@ export default function LessonLoop({ child, onSwitchChild }: Props) {
   const { t } = useTranslation()
   const [state, setState] = useState<LoopState>('loading')
   const [lessonIndex, setLessonIndex] = useState(0)
+  const [bundle, setBundle] = useState<ReadingBundle | null>(null)
+
+  const lessons: LessonContent[] = bundle?.lessons ?? []
 
   useEffect(() => {
+    let cancelled = false
+
     async function findFirstIncomplete() {
-      // Must use toArray() + map — .keys() returns the primary key (progress.id),
-      // not lesson_id, so it would never match.
+      const currentBundle = await getCachedReadingBundle(child.current_level_id ?? DEFAULT_READING_LEVEL_ID)
+      if (cancelled) return
+
+      setBundle(currentBundle)
       const completed = await db.progress
         .where('child_id').equals(child.id)
         .filter(p => p.status === 'completed')
         .toArray()
       const doneSet = new Set(completed.map(p => p.lesson_id))
-      const first = LETTER_LESSONS.findIndex(l => !doneSet.has(l.lesson_id))
+      const first = currentBundle.lessons.findIndex(l => !doneSet.has(l.lesson_id))
+
       if (first === -1) {
         setState('level_complete')
       } else {
@@ -34,11 +43,25 @@ export default function LessonLoop({ child, onSwitchChild }: Props) {
         setState('lesson')
       }
     }
+
     findFirstIncomplete()
-  }, [child.id])
+    const unsubscribe = onBundleChange(findFirstIncomplete)
+
+    return () => {
+      cancelled = true
+      unsubscribe()
+    }
+  }, [child.id, child.current_level_id])
+
+  useEffect(() => {
+    setLessonBundleActive(state === 'lesson')
+    return () => {
+      setLessonBundleActive(false)
+    }
+  }, [state])
 
   const handleLessonComplete = async (score: number) => {
-    const lesson = LETTER_LESSONS[lessonIndex]
+    const lesson = lessons[lessonIndex]
     if (!lesson) return
 
     const existingProgress = await db.progress
@@ -68,7 +91,7 @@ export default function LessonLoop({ child, onSwitchChild }: Props) {
     pushSync()
 
     const next = lessonIndex + 1
-    if (next >= LETTER_LESSONS.length) {
+    if (next >= lessons.length) {
       setState('level_complete')
     } else {
       setLessonIndex(next)
@@ -116,27 +139,26 @@ export default function LessonLoop({ child, onSwitchChild }: Props) {
     )
   }
 
-  const currentLesson = LETTER_LESSONS[lessonIndex]
+  const currentLesson = lessons[lessonIndex]
+  if (!currentLesson || !bundle) return null
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Level + progress header */}
       <div className="bg-primary/5 rounded-xl p-3 flex justify-between items-center">
         <div>
           <p className="text-xs text-primary/40 uppercase tracking-wide">
             {t('learner.lesson_loop.level_label')}
           </p>
-          <p className="text-lg font-strong text-primary">{t('levels.letter')}</p>
+          <p className="text-lg font-strong text-primary">{t(`levels.${bundle.level_name.toLowerCase()}`)}</p>
         </div>
         <p className="text-sm text-primary/50">
           {t('learner.lesson_loop.lesson_of', {
             current: lessonIndex + 1,
-            total: LETTER_LESSONS.length,
+            total: lessons.length,
           })}
         </p>
       </div>
 
-      {/* Learner name + switch */}
       <div className="flex justify-between items-center px-1">
         <p className="text-primary font-strong">{child.name}</p>
         <button

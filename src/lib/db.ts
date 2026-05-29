@@ -8,6 +8,16 @@ export interface Lesson { id: string; level_id: string; subject_id: string; titl
 export interface ContentAsset { id: string; lesson_id: string; type: string; url: string; size_kb: number | null }
 export interface ActivityRow { id: string; type: string; payload: any; client_ts: number }
 export interface SyncQueueRow { id: string; table: string; row_id: string; client_ts: number }
+export interface ContentBundleRow {
+  id: string
+  level_id: string
+  language: string
+  version: number
+  payload: any
+  downloaded_at: number
+  pending_payload: any | null
+  pending_version: number | null
+}
 
 export interface ChildProfile {
   id: string
@@ -73,6 +83,7 @@ class VidyaDB extends Dexie {
   levels!: Table<Level, string>
   lessons!: Table<Lesson, string>
   content_assets!: Table<ContentAsset, string>
+  content_bundles!: Table<ContentBundleRow, string>
   activity!: Table<ActivityRow, string>
   sync_queue!: Table<SyncQueueRow, string>
   child_profiles!: Table<ChildProfile, string>
@@ -131,6 +142,23 @@ class VidyaDB extends Dexie {
       levels: 'id, subject_id, rank',
       lessons: 'id, level_id, subject_id, language',
       content_assets: 'id, lesson_id, type',
+      activity: 'id, type, client_ts',
+      sync_queue: 'id, table, row_id, client_ts',
+      child_profiles: 'id, server_user_id, consent, created_at',
+      assessments: 'id, child_id, level_id, kind, client_ts',
+      enrollments: 'id, child_id, level_id, client_ts',
+      progress: 'id, child_id, lesson_id, [child_id+lesson_id], client_ts',
+      sessions: 'id, run_by, site_id, session_date, client_ts',
+      attendance: 'id, session_id, child_id, client_ts'
+    })
+    this.version(6).stores({
+      regions: 'id, name',
+      sites: 'id, region_id, name',
+      reference_subjects: 'id, name',
+      levels: 'id, subject_id, rank',
+      lessons: 'id, level_id, subject_id, language',
+      content_assets: 'id, lesson_id, type',
+      content_bundles: 'id, level_id, language, version',
       activity: 'id, type, client_ts',
       sync_queue: 'id, table, row_id, client_ts',
       child_profiles: 'id, server_user_id, consent, created_at',

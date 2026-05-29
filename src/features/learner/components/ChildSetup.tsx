@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { db } from '../../../lib/db'
 import { pushSync } from '../../../lib/sync'
-import { LETTER_LEVEL_ID } from '../content/letter-level'
+import { DEFAULT_READING_LEVEL_ID } from '../content/reading-bundles'
 
 interface Props {
   onChildReady: (childId: string) => void
@@ -22,7 +22,7 @@ export default function ChildSetup({ onChildReady }: Props) {
       id,
       server_user_id: null,
       name: trimmed,
-      current_level_id: LETTER_LEVEL_ID,
+      current_level_id: DEFAULT_READING_LEVEL_ID,
       consent,
       created_at: now,
       synced_at: null,

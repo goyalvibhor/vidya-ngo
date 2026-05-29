@@ -2,7 +2,11 @@
   "welcome": "Welcome to Vidya",
   "scaffold_info": "Learning platform for every child",
   "levels": {
-    "letter": "Letter"
+    "beginner": "Beginner",
+    "letter": "Letter",
+    "word": "Word",
+    "paragraph": "Paragraph",
+    "story": "Story"
   },
   "learner": {
     "child_setup": {

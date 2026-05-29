@@ -2,7 +2,11 @@
   "welcome": "विद्या में आपका स्वागत है",
   "scaffold_info": "हर बच्चे के लिए सीखने का मंच",
   "levels": {
-    "letter": "अक्षर"
+    "beginner": "शुरुआती",
+    "letter": "अक्षर",
+    "word": "शब्द",
+    "paragraph": "अनुच्छेद",
+    "story": "कहानी"
   },
   "learner": {
     "child_setup": {

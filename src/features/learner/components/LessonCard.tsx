@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSpeech } from '../hooks/useSpeech'
-import type { LessonContent } from '../content/letter-level'
+import type { LessonContent } from '../content/reading-bundles'
 
 interface Props {
   content: LessonContent
@@ -16,6 +16,7 @@ export default function LessonCard({ content, onComplete }: Props) {
 
   const item = content.items[itemIndex]
   const isLast = itemIndex === content.items.length - 1
+  const isLongText = item.display.length > 28
 
   const advance = (recognized: boolean) => {
     const newRecognized = recognized ? recognizedCount + 1 : recognizedCount
@@ -30,6 +31,14 @@ export default function LessonCard({ content, onComplete }: Props) {
 
   return (
     <div className="flex flex-col items-center gap-6 p-4">
+      <h2 className="text-xl font-strong text-primary text-center">{content.title}</h2>
+      <button
+        className="text-sm text-primary/60 underline"
+        onClick={() => speak(content.instruction)}
+      >
+        {content.instruction}
+      </button>
+
       <p className="text-sm text-primary/50">
         {t('learner.lesson_loop.lesson_progress', {
           current: itemIndex + 1,
@@ -37,14 +46,15 @@ export default function LessonCard({ content, onComplete }: Props) {
         })}
       </p>
 
-      {/* Letter card — full tap area to play audio */}
       <button
-        className="w-56 h-56 bg-accent/10 border-4 border-accent rounded-3xl flex flex-col items-center justify-center gap-3 active:scale-95 transition-transform"
-        onClick={() => speak(`${item.letter}. ${item.word}`)}
+        className="min-h-56 w-full max-w-sm bg-accent/10 border-4 border-accent rounded-3xl flex flex-col items-center justify-center gap-3 p-5 active:scale-95 transition-transform"
+        onClick={() => speak(item.audioText)}
         aria-label={t('learner.lesson_loop.tap_to_hear')}
       >
-        <span className="text-8xl font-strong text-primary leading-none">{item.letter}</span>
-        <span className="text-xl text-primary/70">{item.word}</span>
+        <span className={`${isLongText ? 'text-2xl leading-relaxed' : 'text-7xl leading-none'} font-strong text-primary text-center`}>
+          {item.display}
+        </span>
+        <span className="text-xl text-primary/70 text-center">{item.supportText}</span>
       </button>
 
       <p className="text-sm text-primary/40">{t('learner.lesson_loop.tap_to_hear')}</p>
