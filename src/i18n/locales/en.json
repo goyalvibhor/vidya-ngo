@@ -8,6 +8,7 @@
     "child_setup": {
       "heading": "Who's learning today?",
       "name_placeholder": "Enter name",
+      "consent_label": "Guardian consent received for syncing this child's learning record.",
       "start_btn": "Start Learning"
     },
     "lesson_loop": {
@@ -28,9 +29,21 @@
       "ghi": { "title": "Letters G, H, I" }
     }
   },
+  "auth": {
+    "heading": "Volunteer sign in",
+    "email_placeholder": "Email",
+    "password_placeholder": "Password",
+    "sign_in": "Sign in",
+    "signing_in": "Signing in...",
+    "sign_out": "Sign out",
+    "loading": "Checking sign in...",
+    "profile_error": "Could not load volunteer profile.",
+    "volunteer_required": "Sign in with a volunteer account assigned to a site."
+  },
   "sync": {
     "synced": "Synced",
     "pending": "{{count}} pending",
-    "offline": "Offline"
+    "offline": "Offline",
+    "failed": "Sync failed"
   }
 }

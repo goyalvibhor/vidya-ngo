@@ -1,4 +1,5 @@
 node_modules
 dist
+.tmp-tests
 .env.local
 .env.*.local

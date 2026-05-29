@@ -10,6 +10,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "test": "tsc src/lib/syncCore.ts --target ES2020 --module CommonJS --outDir .tmp-tests --skipLibCheck && node --test tests/*.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

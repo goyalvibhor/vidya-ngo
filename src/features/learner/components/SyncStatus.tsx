@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { db } from '../../../lib/db'
+import { getLastSyncError, SYNC_STATUS_EVENT } from '../../../lib/sync'
 
 export default function SyncStatus() {
   const { t } = useTranslation()
   const [isOnline, setIsOnline] = useState(navigator.onLine)
   const [queueCount, setQueueCount] = useState(0)
+  const [lastError, setLastError] = useState<string | null>(() => getLastSyncError())
 
   useEffect(() => {
     const goOnline = () => setIsOnline(true)
@@ -25,10 +27,26 @@ export default function SyncStatus() {
     return () => clearInterval(id)
   }, [])
 
+  useEffect(() => {
+    const refreshError = () => setLastError(getLastSyncError())
+    window.addEventListener(SYNC_STATUS_EVENT, refreshError)
+    return () => window.removeEventListener(SYNC_STATUS_EVENT, refreshError)
+  }, [])
+
   if (!isOnline) {
     return (
       <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full">
         {t('sync.offline')}
+      </span>
+    )
+  }
+  if (lastError) {
+    return (
+      <span
+        className="text-xs bg-red-50 text-red-700 px-2 py-1 rounded-full"
+        title={lastError}
+      >
+        {t('sync.failed')}
       </span>
     )
   }

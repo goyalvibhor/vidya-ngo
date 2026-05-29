@@ -8,6 +8,7 @@
     "child_setup": {
       "heading": "आज कौन पढ़ रहा है?",
       "name_placeholder": "नाम लिखें",
+      "consent_label": "इस बच्चे का सीखने का रिकॉर्ड सिंक करने के लिए अभिभावक की सहमति मिल गई है।",
       "start_btn": "पढ़ना शुरू करें"
     },
     "lesson_loop": {
@@ -28,9 +29,21 @@
       "ghi": { "title": "अक्षर G, H, I" }
     }
   },
+  "auth": {
+    "heading": "स्वयंसेवक साइन इन",
+    "email_placeholder": "ईमेल",
+    "password_placeholder": "पासवर्ड",
+    "sign_in": "साइन इन",
+    "signing_in": "साइन इन हो रहा है...",
+    "sign_out": "साइन आउट",
+    "loading": "साइन इन जांच रहे हैं...",
+    "profile_error": "स्वयंसेवक प्रोफाइल लोड नहीं हो पाई।",
+    "volunteer_required": "साइट से जुड़े स्वयंसेवक खाते से साइन इन करें।"
+  },
   "sync": {
     "synced": "सिंक हो गया",
     "pending": "{{count}} बाकी",
-    "offline": "ऑफलाइन"
+    "offline": "ऑफलाइन",
+    "failed": "सिंक विफल"
   }
 }

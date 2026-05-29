@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { db } from '../../../lib/db'
+import { pushSync } from '../../../lib/sync'
 import { LETTER_LEVEL_ID } from '../content/letter-level'
 
 interface Props {
@@ -10,17 +11,29 @@ interface Props {
 export default function ChildSetup({ onChildReady }: Props) {
   const { t } = useTranslation()
   const [name, setName] = useState('')
+  const [consent, setConsent] = useState(false)
 
   const handleStart = async () => {
     const trimmed = name.trim()
     if (!trimmed) return
     const id = crypto.randomUUID()
+    const now = Date.now()
     await db.child_profiles.put({
       id,
+      server_user_id: null,
       name: trimmed,
       current_level_id: LETTER_LEVEL_ID,
-      created_at: Date.now(),
+      consent,
+      created_at: now,
+      synced_at: null,
     })
+    await db.sync_queue.put({
+      id: `child_profiles:${id}`,
+      table: 'child_profiles',
+      row_id: id,
+      client_ts: now,
+    })
+    pushSync()
     onChildReady(id)
   }
 
@@ -38,6 +51,15 @@ export default function ChildSetup({ onChildReady }: Props) {
         onKeyDown={e => e.key === 'Enter' && handleStart()}
         autoFocus
       />
+      <label className="flex max-w-xs items-start gap-3 text-sm text-primary/70">
+        <input
+          type="checkbox"
+          className="mt-1 h-5 w-5 accent-accent"
+          checked={consent}
+          onChange={e => setConsent(e.target.checked)}
+        />
+        <span>{t('learner.child_setup.consent_label')}</span>
+      </label>
       <button
         className="min-h-touch min-w-touch bg-accent text-white text-xl font-strong rounded-xl px-8 py-4 disabled:opacity-40 active:scale-95 transition-transform"
         onClick={handleStart}

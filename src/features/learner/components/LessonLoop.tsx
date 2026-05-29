@@ -41,7 +41,11 @@ export default function LessonLoop({ child, onSwitchChild }: Props) {
     const lesson = LETTER_LESSONS[lessonIndex]
     if (!lesson) return
 
-    const progressId = crypto.randomUUID()
+    const existingProgress = await db.progress
+      .where('[child_id+lesson_id]')
+      .equals([child.id, lesson.lesson_id])
+      .first()
+    const progressId = existingProgress?.id ?? crypto.randomUUID()
     const now = Date.now()
 
     await db.progress.put({
@@ -55,7 +59,7 @@ export default function LessonLoop({ child, onSwitchChild }: Props) {
     })
 
     await db.sync_queue.put({
-      id: crypto.randomUUID(),
+      id: `progress:${progressId}`,
       table: 'progress',
       row_id: progressId,
       client_ts: now,

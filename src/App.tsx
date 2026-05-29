@@ -1,6 +1,7 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import LanguageSwitcher from './components/LanguageSwitcher'
+import VolunteerGate from './features/auth/VolunteerGate'
 import LearnerView from './features/learner'
 import SyncStatus from './features/learner/components/SyncStatus'
 
@@ -17,7 +18,9 @@ export default function App() {
         </div>
       </header>
       <main className="max-w-lg mx-auto p-4">
-        <LearnerView />
+        <VolunteerGate>
+          <LearnerView />
+        </VolunteerGate>
       </main>
     </div>
   )

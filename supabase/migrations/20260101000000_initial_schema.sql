@@ -43,11 +43,13 @@ create table levels (
 );
 
 -- ---------------------------------------------------------------------------
--- Users (one row per person; auth.uid() must equal public.users.id)
+-- Users (one row per person. Staff/parent accounts may be linked to Auth via
+-- auth_user_id; shared-device learner rows do not need their own password.)
 -- ---------------------------------------------------------------------------
 
 create table users (
-  id          uuid primary key references auth.users(id) on delete cascade,
+  id          uuid primary key default gen_random_uuid(),
+  auth_user_id uuid unique references auth.users(id) on delete cascade,
   name        text      not null,
   role        user_role not null,
   site_id     uuid references sites(id),
@@ -88,7 +90,9 @@ create table enrollments (
   id          uuid primary key,  -- client-generated
   user_id     uuid not null references users(id),
   level_id    uuid not null references levels(id),
-  enrolled_at date not null default current_date
+  enrolled_at date not null default current_date,
+  client_ts   bigint not null,
+  synced_at   timestamptz
 );
 
 create table assessments (
@@ -97,7 +101,8 @@ create table assessments (
   level_id  uuid not null references levels(id),  -- placement result
   kind      assessment_kind not null,
   taken_at  date  not null default current_date,
-  client_ts bigint not null  -- monotonic; used for last-write-wins
+  client_ts bigint not null,  -- monotonic; used for last-write-wins
+  synced_at timestamptz
 );
 
 create table progress (
@@ -114,14 +119,18 @@ create table sessions (
   id           uuid primary key,  -- client-generated
   run_by       uuid not null references users(id),
   site_id      uuid not null references sites(id),
-  session_date date not null default current_date
+  session_date date not null default current_date,
+  client_ts    bigint not null,
+  synced_at    timestamptz
 );
 
 create table attendance (
   id         uuid primary key,  -- client-generated
   session_id uuid    not null references sessions(id),
   user_id    uuid    not null references users(id),
-  present    boolean not null default false
+  present    boolean not null default false,
+  client_ts  bigint  not null,
+  synced_at  timestamptz
 );
 
 -- ---------------------------------------------------------------------------
@@ -132,7 +141,7 @@ create index on levels(subject_id, rank);
 create index on lessons(level_id, order_index);
 create index on enrollments(user_id);
 create index on assessments(user_id, kind);
-create index on progress(user_id, lesson_id);
+create unique index on progress(user_id, lesson_id);
 create index on sessions(site_id, session_date);
 create index on attendance(session_id);
 create index on users(site_id);
@@ -144,12 +153,26 @@ create index on users(guardian_id);
 
 create or replace function public.current_user_role()
 returns user_role as $$
-  select role from public.users where id = auth.uid()
+  select role
+  from public.users
+  where auth_user_id = auth.uid() or id = auth.uid()
+  limit 1
+$$ language sql security definer stable;
+
+create or replace function public.current_user_id()
+returns uuid as $$
+  select id
+  from public.users
+  where auth_user_id = auth.uid() or id = auth.uid()
+  limit 1
 $$ language sql security definer stable;
 
 create or replace function public.current_user_site_id()
 returns uuid as $$
-  select site_id from public.users where id = auth.uid()
+  select site_id
+  from public.users
+  where auth_user_id = auth.uid() or id = auth.uid()
+  limit 1
 $$ language sql security definer stable;
 
 -- ---------------------------------------------------------------------------
@@ -249,15 +272,17 @@ create policy "users_select"
   using (
     -- admin sees all
     public.current_user_role() = 'admin'
+    -- signed-in users see their own person row
+    or id = public.current_user_id()
     -- learner sees only themselves
-    or (public.current_user_role() = 'learner' and id = auth.uid())
+    or (public.current_user_role() = 'learner' and id = public.current_user_id())
     -- parent sees themselves + their children
     or (public.current_user_role() = 'parent'
-        and (id = auth.uid() or guardian_id = auth.uid()))
+        and (id = public.current_user_id() or guardian_id = public.current_user_id()))
     -- volunteer sees users at their site; consent gate applies
     or (public.current_user_role() = 'volunteer'
         and site_id = public.current_user_site_id()
-        and (consent = true or created_by = auth.uid()))
+        and (consent = true or created_by = public.current_user_id()))
   );
 
 create policy "users_insert"
@@ -267,7 +292,9 @@ create policy "users_insert"
     -- volunteer can register new learners at their own site
     (public.current_user_role() = 'volunteer'
      and site_id = public.current_user_site_id()
-     and role = 'learner')
+     and role = 'learner'
+     and auth_user_id is null
+     and created_by = public.current_user_id())
     -- admin can create any user
     or public.current_user_role() = 'admin'
   );
@@ -281,7 +308,7 @@ create policy "users_update"
      and site_id = public.current_user_site_id()
      and role = 'learner')
     -- user can update their own language preference
-    or id = auth.uid()
+    or id = public.current_user_id()
     -- admin can update anyone
     or public.current_user_role() = 'admin'
   )
@@ -289,7 +316,7 @@ create policy "users_update"
     (public.current_user_role() = 'volunteer'
      and site_id = public.current_user_site_id()
      and role = 'learner')
-    or id = auth.uid()
+    or id = public.current_user_id()
     or public.current_user_role() = 'admin'
   );
 
@@ -300,18 +327,18 @@ create policy "enrollments_select"
   to authenticated
   using (
     public.current_user_role() = 'admin'
-    or user_id = auth.uid()
+    or user_id = public.current_user_id()
     -- parent sees their children's enrollments
     or exists (
       select 1 from users c
-      where c.id = enrollments.user_id and c.guardian_id = auth.uid()
+      where c.id = enrollments.user_id and c.guardian_id = public.current_user_id()
     )
     -- volunteer sees learners at their site
     or exists (
       select 1 from users c
       where c.id = enrollments.user_id
         and c.site_id = public.current_user_site_id()
-        and (c.consent = true or c.created_by = auth.uid())
+        and (c.consent = true or c.created_by = public.current_user_id())
     )
   );
 
@@ -357,17 +384,17 @@ create policy "assessments_select"
   to authenticated
   using (
     public.current_user_role() = 'admin'
-    or user_id = auth.uid()
+    or user_id = public.current_user_id()
     or exists (
       select 1 from users c
-      where c.id = assessments.user_id and c.guardian_id = auth.uid()
+      where c.id = assessments.user_id and c.guardian_id = public.current_user_id()
     )
     or (public.current_user_role() = 'volunteer'
         and exists (
           select 1 from users c
           where c.id = assessments.user_id
             and c.site_id = public.current_user_site_id()
-            and (c.consent = true or c.created_by = auth.uid())
+            and (c.consent = true or c.created_by = public.current_user_id())
         ))
   );
 
@@ -413,17 +440,17 @@ create policy "progress_select"
   to authenticated
   using (
     public.current_user_role() = 'admin'
-    or user_id = auth.uid()
+    or user_id = public.current_user_id()
     or exists (
       select 1 from users c
-      where c.id = progress.user_id and c.guardian_id = auth.uid()
+      where c.id = progress.user_id and c.guardian_id = public.current_user_id()
     )
     or (public.current_user_role() = 'volunteer'
         and exists (
           select 1 from users c
           where c.id = progress.user_id
             and c.site_id = public.current_user_site_id()
-            and (c.consent = true or c.created_by = auth.uid())
+            and (c.consent = true or c.created_by = public.current_user_id())
         ))
   );
 
@@ -433,12 +460,14 @@ create policy "progress_insert"
   with check (
     public.current_user_role() = 'admin'
     -- learner writes their own progress
-    or user_id = auth.uid()
+    or user_id = public.current_user_id()
     or (public.current_user_role() = 'volunteer'
         and exists (
           select 1 from users c
           where c.id = progress.user_id
             and c.site_id = public.current_user_site_id()
+            and c.consent = true
+            and c.created_by = public.current_user_id()
         ))
   );
 
@@ -447,22 +476,26 @@ create policy "progress_update"
   to authenticated
   using (
     public.current_user_role() = 'admin'
-    or user_id = auth.uid()
+    or user_id = public.current_user_id()
     or (public.current_user_role() = 'volunteer'
         and exists (
           select 1 from users c
           where c.id = progress.user_id
             and c.site_id = public.current_user_site_id()
+            and c.consent = true
+            and c.created_by = public.current_user_id()
         ))
   )
   with check (
     public.current_user_role() = 'admin'
-    or user_id = auth.uid()
+    or user_id = public.current_user_id()
     or (public.current_user_role() = 'volunteer'
         and exists (
           select 1 from users c
           where c.id = progress.user_id
             and c.site_id = public.current_user_site_id()
+            and c.consent = true
+            and c.created_by = public.current_user_id()
         ))
   );
 
@@ -473,7 +506,7 @@ create policy "sessions_select"
   to authenticated
   using (
     public.current_user_role() = 'admin'
-    or run_by = auth.uid()
+    or run_by = public.current_user_id()
     or (public.current_user_role() = 'volunteer'
         and site_id = public.current_user_site_id())
   );
@@ -484,7 +517,7 @@ create policy "sessions_insert"
   with check (
     public.current_user_role() = 'admin'
     or (public.current_user_role() = 'volunteer'
-        and run_by = auth.uid()
+        and run_by = public.current_user_id()
         and site_id = public.current_user_site_id())
   );
 
@@ -493,11 +526,11 @@ create policy "sessions_update"
   to authenticated
   using (
     public.current_user_role() = 'admin'
-    or (public.current_user_role() = 'volunteer' and run_by = auth.uid())
+    or (public.current_user_role() = 'volunteer' and run_by = public.current_user_id())
   )
   with check (
     public.current_user_role() = 'admin'
-    or (public.current_user_role() = 'volunteer' and run_by = auth.uid())
+    or (public.current_user_role() = 'volunteer' and run_by = public.current_user_id())
   );
 
 -- === ATTENDANCE ===
@@ -507,17 +540,17 @@ create policy "attendance_select"
   to authenticated
   using (
     public.current_user_role() = 'admin'
-    or user_id = auth.uid()
+    or user_id = public.current_user_id()
     or exists (
       select 1 from sessions s
       where s.id = attendance.session_id
-        and (s.run_by = auth.uid()
+        and (s.run_by = public.current_user_id()
              or (public.current_user_role() = 'volunteer'
                  and s.site_id = public.current_user_site_id()))
     )
     or exists (
       select 1 from users c
-      where c.id = attendance.user_id and c.guardian_id = auth.uid()
+      where c.id = attendance.user_id and c.guardian_id = public.current_user_id()
     )
   );
 
@@ -529,7 +562,7 @@ create policy "attendance_insert"
     or (public.current_user_role() = 'volunteer'
         and exists (
           select 1 from sessions s
-          where s.id = attendance.session_id and s.run_by = auth.uid()
+          where s.id = attendance.session_id and s.run_by = public.current_user_id()
         ))
   );
 
@@ -541,7 +574,7 @@ create policy "attendance_update"
     or (public.current_user_role() = 'volunteer'
         and exists (
           select 1 from sessions s
-          where s.id = attendance.session_id and s.run_by = auth.uid()
+          where s.id = attendance.session_id and s.run_by = public.current_user_id()
         ))
   )
   with check (
@@ -549,6 +582,7 @@ create policy "attendance_update"
     or (public.current_user_role() = 'volunteer'
         and exists (
           select 1 from sessions s
-          where s.id = attendance.session_id and s.run_by = auth.uid()
+          where s.id = attendance.session_id and s.run_by = public.current_user_id()
         ))
   );
+
