@@ -1,6 +1,12 @@
 {
-  "welcome": "Welcome to Vidya",
+  "welcome": "Vidya",
   "scaffold_info": "Learning platform for every child",
+  "nav": {
+    "label": "Main navigation",
+    "learn": "Learn",
+    "assess": "Assess",
+    "sessions": "Sessions"
+  },
   "levels": {
     "beginner": "Beginner",
     "letter": "Letter",
@@ -27,11 +33,50 @@
       "start_over": "Do it again",
       "switch_child": "Switch learner",
       "lessons_mastered": "{{mastered}} of {{total}} done"
-    },
-    "lessons": {
-      "abc": { "title": "Letters A, B, C" },
-      "def": { "title": "Letters D, E, F" },
-      "ghi": { "title": "Letters G, H, I" }
+    }
+  },
+  "assessment": {
+    "heading": "Reading Assessment",
+    "pick_child": "Select a child to assess",
+    "no_children": "No children yet. Add a child in the Learn tab first.",
+    "pick_kind": "What type of assessment is this?",
+    "kind_baseline": "First assessment",
+    "kind_endline": "Final assessment",
+    "kind_periodic": "Check-in",
+    "level_label": "level",
+    "level_item_instruction": "Can this child read this?",
+    "step_of": "Level {{step}} of {{total}}",
+    "yes_can_read": "Yes, can read",
+    "no_stop": "No, stop here",
+    "result_heading": "Assessment complete",
+    "placed_at": "Placed at: {{level}}",
+    "movement_up": "Up {{delta}} level(s) ↑",
+    "movement_down": "Down {{delta}} level(s) ↓",
+    "movement_same": "Same level as before",
+    "save_btn": "Save and Place Child",
+    "saved": "Saved!",
+    "back": "Back"
+  },
+  "volunteer": {
+    "groups_heading": "Learning Groups",
+    "no_children": "No children yet. Add children using the Learn tab.",
+    "unplaced": "Not yet assessed",
+    "children_count_one": "{{count}} child",
+    "children_count_other": "{{count}} children",
+    "children_count": "{{count}} children",
+    "start_session": "Start Session",
+    "save_attendance": "Save Attendance",
+    "attendance_saved": "Attendance saved",
+    "present": "Present",
+    "absent": "Absent",
+    "suggested": "Suggested:",
+    "back_to_groups": "Back to groups",
+    "activities": {
+      "beginner": "Listen to sounds. Point to letters in the environment.",
+      "letter": "Read letter cards aloud. Match letters to pictures.",
+      "word": "Read simple word cards aloud.",
+      "paragraph": "Read two sentences. Ask: what happened?",
+      "story": "Read a short story. Retell in your own words."
     }
   },
   "auth": {

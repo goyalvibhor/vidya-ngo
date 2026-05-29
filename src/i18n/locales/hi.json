@@ -1,6 +1,12 @@
 {
-  "welcome": "विद्या में आपका स्वागत है",
+  "welcome": "विद्या",
   "scaffold_info": "हर बच्चे के लिए सीखने का मंच",
+  "nav": {
+    "label": "मुख्य नेविगेशन",
+    "learn": "पढ़ाई",
+    "assess": "मूल्यांकन",
+    "sessions": "सत्र"
+  },
   "levels": {
     "beginner": "शुरुआती",
     "letter": "अक्षर",
@@ -27,11 +33,50 @@
       "start_over": "फिर करें",
       "switch_child": "दूसरा छात्र",
       "lessons_mastered": "{{mastered}} / {{total}} पूरे हुए"
-    },
-    "lessons": {
-      "abc": { "title": "अक्षर A, B, C" },
-      "def": { "title": "अक्षर D, E, F" },
-      "ghi": { "title": "अक्षर G, H, I" }
+    }
+  },
+  "assessment": {
+    "heading": "पढ़ाई का मूल्यांकन",
+    "pick_child": "किस बच्चे का मूल्यांकन करना है?",
+    "no_children": "अभी कोई बच्चा नहीं है। पहले 'पढ़ाई' टैब में बच्चा जोड़ें।",
+    "pick_kind": "यह मूल्यांकन किस प्रकार का है?",
+    "kind_baseline": "पहला मूल्यांकन",
+    "kind_endline": "अंतिम मूल्यांकन",
+    "kind_periodic": "बीच का जाँच",
+    "level_label": "स्तर",
+    "level_item_instruction": "क्या यह बच्चा यह पढ़ सकता है?",
+    "step_of": "स्तर {{step}} / {{total}}",
+    "yes_can_read": "हाँ, पढ़ सकता है",
+    "no_stop": "नहीं, यहीं रोकें",
+    "result_heading": "मूल्यांकन पूरा हुआ",
+    "placed_at": "स्तर: {{level}}",
+    "movement_up": "{{delta}} स्तर ऊपर ↑",
+    "movement_down": "{{delta}} स्तर नीचे ↓",
+    "movement_same": "पहले जैसा ही स्तर",
+    "save_btn": "सहेजें और बच्चे को रखें",
+    "saved": "सहेज लिया!",
+    "back": "वापस"
+  },
+  "volunteer": {
+    "groups_heading": "सीखने के समूह",
+    "no_children": "अभी कोई बच्चा नहीं है। 'पढ़ाई' टैब से बच्चे जोड़ें।",
+    "unplaced": "अभी मूल्यांकन नहीं हुआ",
+    "children_count_one": "{{count}} बच्चा",
+    "children_count_other": "{{count}} बच्चे",
+    "children_count": "{{count}} बच्चे",
+    "start_session": "सत्र शुरू करें",
+    "save_attendance": "उपस्थिति सहेजें",
+    "attendance_saved": "उपस्थिति सहेज ली गई",
+    "present": "उपस्थित",
+    "absent": "अनुपस्थित",
+    "suggested": "सुझाई गई गतिविधि:",
+    "back_to_groups": "समूहों पर वापस",
+    "activities": {
+      "beginner": "आवाज़ें सुनें और दोहराएं। आसपास की चीज़ों पर अक्षर खोजें।",
+      "letter": "अक्षर कार्ड ज़ोर से पढ़ें। अक्षरों को चित्रों से मिलाएं।",
+      "word": "सरल शब्द कार्ड ज़ोर से पढ़ें।",
+      "paragraph": "दो वाक्य पढ़ें। पूछें: क्या हुआ?",
+      "story": "एक छोटी कहानी पढ़ें। अपने शब्दों में सुनाएं।"
     }
   },
   "auth": {

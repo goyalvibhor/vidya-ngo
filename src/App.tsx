@@ -1,12 +1,17 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import LanguageSwitcher from './components/LanguageSwitcher'
 import VolunteerGate from './features/auth/VolunteerGate'
 import LearnerView from './features/learner'
+import AssessmentView from './features/assessment/AssessmentView'
+import VolunteerView from './features/volunteer/VolunteerView'
 import SyncStatus from './features/learner/components/SyncStatus'
+
+type Tab = 'learn' | 'assess' | 'sessions'
 
 export default function App() {
   const { t } = useTranslation()
+  const [tab, setTab] = useState<Tab>('learn')
 
   return (
     <div className="min-h-screen bg-white text-primary">
@@ -17,9 +22,35 @@ export default function App() {
           <LanguageSwitcher />
         </div>
       </header>
-      <main className="max-w-lg mx-auto p-4">
+
+      {/* Bottom padding makes room for the fixed tab bar */}
+      <main className="max-w-lg mx-auto p-4 pb-24">
         <VolunteerGate>
-          <LearnerView />
+          <>
+            {tab === 'learn' && <LearnerView />}
+            {tab === 'assess' && <AssessmentView />}
+            {tab === 'sessions' && <VolunteerView />}
+
+            <nav
+              className="fixed bottom-0 left-0 right-0 bg-white border-t border-primary/10 flex z-10"
+              aria-label={t('nav.label')}
+            >
+              {(['learn', 'assess', 'sessions'] as const).map(tabName => (
+                <button
+                  key={tabName}
+                  className={`flex-1 min-h-touch flex flex-col items-center justify-center gap-1 py-2 text-xs transition-colors ${
+                    tab === tabName
+                      ? 'text-accent font-strong border-t-2 border-accent -mt-px'
+                      : 'text-primary/40'
+                  }`}
+                  onClick={() => setTab(tabName)}
+                  aria-current={tab === tabName ? 'page' : undefined}
+                >
+                  {t(`nav.${tabName}`)}
+                </button>
+              ))}
+            </nav>
+          </>
         </VolunteerGate>
       </main>
     </div>
