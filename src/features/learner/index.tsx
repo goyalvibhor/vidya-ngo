@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { db, type ChildProfile } from '../../lib/db'
 import ChildSetup from './components/ChildSetup'
 import LessonLoop from './components/LessonLoop'
+import ErrorBoundary from '../../ui/ErrorBoundary'
 
 const CURRENT_CHILD_KEY = 'vidya_current_child_id'
 
@@ -42,5 +43,9 @@ export default function LearnerView() {
     return <ChildSetup onChildReady={handleChildReady} />
   }
 
-  return <LessonLoop child={child} onSwitchChild={handleSwitchChild} />
+  return (
+    <ErrorBoundary key={childId}>
+      <LessonLoop child={child} onSwitchChild={handleSwitchChild} />
+    </ErrorBoundary>
+  )
 }

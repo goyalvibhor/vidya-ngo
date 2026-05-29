@@ -20,6 +20,7 @@
       "heading": "Who's learning today?",
       "name_placeholder": "Enter name",
       "consent_label": "Permission given to save this child's progress.",
+      "name_required": "Please enter a name",
       "start_btn": "Start Learning"
     },
     "lesson_loop": {

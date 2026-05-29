@@ -16,6 +16,7 @@ export default function LessonCard({ content, onComplete }: Props) {
   const [recognizedCount, setRecognizedCount] = useState(0)
 
   const item = content.items[itemIndex]
+  if (!item) return null
   const isLast = itemIndex === content.items.length - 1
   const isLongText = item.display.length > 28
 
@@ -59,15 +60,15 @@ export default function LessonCard({ content, onComplete }: Props) {
 
       <p className="text-sm text-primary/60">{t('learner.lesson_loop.tap_to_hear')}</p>
 
-      <div className="flex gap-4 mt-2">
+      <div className="flex gap-3 w-full max-w-sm mt-2">
         <button
-          className="min-h-touch px-6 py-3 border-2 border-primary/30 text-primary rounded-xl text-lg active:scale-95 transition-transform"
+          className="flex-1 min-h-touch px-4 py-3 border-2 border-primary/30 text-primary rounded-xl text-lg active:scale-95 transition-transform"
           onClick={() => advance(false)}
         >
           {t('learner.lesson_loop.skip')}
         </button>
         <button
-          className="min-h-touch px-6 py-3 bg-accent text-white rounded-xl text-lg font-strong active:scale-95 transition-transform"
+          className="flex-1 min-h-touch px-4 py-3 bg-accent text-white rounded-xl text-lg font-strong active:scale-95 transition-transform"
           onClick={() => advance(true)}
         >
           {t('learner.lesson_loop.got_it')}

@@ -20,6 +20,7 @@
       "heading": "आज कौन पढ़ रहा है?",
       "name_placeholder": "नाम लिखें",
       "consent_label": "इस बच्चे की प्रगति सहेजने की अनुमति दी गई है।",
+      "name_required": "कृपया नाम दर्ज करें",
       "start_btn": "पढ़ना शुरू करें"
     },
     "lesson_loop": {

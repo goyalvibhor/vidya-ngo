@@ -12,10 +12,12 @@ export default function ChildSetup({ onChildReady }: Props) {
   const { t } = useTranslation()
   const [name, setName] = useState('')
   const [consent, setConsent] = useState(false)
+  const [touched, setTouched] = useState(false)
 
   const handleStart = async () => {
+    setTouched(true)
     const trimmed = name.trim()
-    if (!trimmed) return
+    if (!trimmed || !consent) return
 
     const id = crypto.randomUUID()
     const now = Date.now()
@@ -75,6 +77,11 @@ export default function ChildSetup({ onChildReady }: Props) {
         onKeyDown={e => e.key === 'Enter' && handleStart()}
         autoFocus
       />
+      {touched && !name.trim() && (
+        <p role="alert" className="text-sm text-red-600 -mt-3 w-full max-w-xs">
+          {t('learner.child_setup.name_required')}
+        </p>
+      )}
       <label className="flex max-w-xs items-start gap-3 text-sm text-primary/70">
         <input
           type="checkbox"
@@ -87,7 +94,7 @@ export default function ChildSetup({ onChildReady }: Props) {
       <button
         className="min-h-touch min-w-touch bg-accent text-white text-xl font-strong rounded-xl px-8 py-4 disabled:opacity-40 active:scale-95 transition-transform"
         onClick={handleStart}
-        disabled={!name.trim()}
+        disabled={!name.trim() || !consent}
       >
         {t('learner.child_setup.start_btn')}
       </button>
