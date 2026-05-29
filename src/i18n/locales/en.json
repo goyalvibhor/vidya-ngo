@@ -12,7 +12,7 @@
     "child_setup": {
       "heading": "Who's learning today?",
       "name_placeholder": "Enter name",
-      "consent_label": "Guardian consent received for syncing this child's learning record.",
+      "consent_label": "Permission given to save this child's progress.",
       "start_btn": "Start Learning"
     },
     "lesson_loop": {
@@ -22,10 +22,11 @@
       "tap_to_hear": "Tap to hear",
       "got_it": "Got it!",
       "skip": "Skip",
-      "complete_heading": "Great job!",
-      "complete_body": "You finished all lessons for today.",
+      "complete_heading": "Great job! Well done!",
+      "complete_body": "You finished all lessons for this level.",
       "start_over": "Do it again",
-      "switch_child": "Switch learner"
+      "switch_child": "Switch learner",
+      "lessons_mastered": "{{mastered}} of {{total}} done"
     },
     "lessons": {
       "abc": { "title": "Letters A, B, C" },

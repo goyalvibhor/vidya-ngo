@@ -12,7 +12,7 @@
     "child_setup": {
       "heading": "आज कौन पढ़ रहा है?",
       "name_placeholder": "नाम लिखें",
-      "consent_label": "इस बच्चे का सीखने का रिकॉर्ड सिंक करने के लिए अभिभावक की सहमति मिल गई है।",
+      "consent_label": "इस बच्चे की प्रगति सहेजने की अनुमति दी गई है।",
       "start_btn": "पढ़ना शुरू करें"
     },
     "lesson_loop": {
@@ -22,10 +22,11 @@
       "tap_to_hear": "सुनने के लिए छुएं",
       "got_it": "समझ गया!",
       "skip": "छोड़ें",
-      "complete_heading": "शाबाश!",
-      "complete_body": "आपने आज के सभी पाठ पूरे कर लिए।",
+      "complete_heading": "शाबाश! बहुत अच्छा!",
+      "complete_body": "आपने इस स्तर के सभी पाठ पूरे कर लिए।",
       "start_over": "फिर करें",
-      "switch_child": "दूसरा छात्र"
+      "switch_child": "दूसरा छात्र",
+      "lessons_mastered": "{{mastered}} / {{total}} पूरे हुए"
     },
     "lessons": {
       "abc": { "title": "अक्षर A, B, C" },

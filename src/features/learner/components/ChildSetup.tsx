@@ -16,8 +16,10 @@ export default function ChildSetup({ onChildReady }: Props) {
   const handleStart = async () => {
     const trimmed = name.trim()
     if (!trimmed) return
+
     const id = crypto.randomUUID()
     const now = Date.now()
+
     await db.child_profiles.put({
       id,
       server_user_id: null,
@@ -27,12 +29,33 @@ export default function ChildSetup({ onChildReady }: Props) {
       created_at: now,
       synced_at: null,
     })
+
     await db.sync_queue.put({
       id: `child_profiles:${id}`,
       table: 'child_profiles',
       row_id: id,
       client_ts: now,
     })
+
+    // Create initial enrollment at Beginner level so the lesson loop
+    // always resolves level from enrollments, not just the child profile.
+    const enrollmentId = crypto.randomUUID()
+    await db.enrollments.put({
+      id: enrollmentId,
+      child_id: id,
+      level_id: DEFAULT_READING_LEVEL_ID,
+      enrolled_at: new Date().toISOString().slice(0, 10),
+      client_ts: now + 1,
+      synced_at: null,
+    })
+
+    await db.sync_queue.put({
+      id: `enrollments:${enrollmentId}`,
+      table: 'enrollments',
+      row_id: enrollmentId,
+      client_ts: now + 1,
+    })
+
     pushSync()
     onChildReady(id)
   }
