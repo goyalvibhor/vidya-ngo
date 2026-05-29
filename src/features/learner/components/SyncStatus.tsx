@@ -58,7 +58,7 @@ export default function SyncStatus() {
     )
   }
   return (
-    <span className="text-xs bg-primary/5 text-primary/40 px-2 py-1 rounded-full">
+    <span className="text-xs bg-primary/5 text-primary/60 px-2 py-1 rounded-full">
       {t('sync.synced')}
     </span>
   )

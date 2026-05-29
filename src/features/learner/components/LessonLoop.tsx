@@ -195,12 +195,12 @@ export default function LessonLoop({ child, onSwitchChild }: Props) {
       {/* Level header */}
       <div className="bg-primary/5 rounded-xl p-3 flex justify-between items-center">
         <div>
-          <p className="text-xs text-primary/40 uppercase tracking-wide">
+          <p className="text-xs text-primary/60 uppercase tracking-wide">
             {t('learner.lesson_loop.level_label')}
           </p>
           <p className="text-lg font-strong text-primary">{t(`levels.${bundle.level_name.toLowerCase()}`)}</p>
         </div>
-        <p className="text-sm text-primary/50">
+        <p className="text-sm text-primary/60">
           {t('learner.lesson_loop.lessons_mastered', {
             mastered: masteredCount,
             total: totalLessons,

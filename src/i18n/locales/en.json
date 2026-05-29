@@ -5,7 +5,8 @@
     "label": "Main navigation",
     "learn": "Learn",
     "assess": "Assess",
-    "sessions": "Sessions"
+    "sessions": "Sessions",
+    "lang_switch": "Switch language"
   },
   "levels": {
     "beginner": "Beginner",

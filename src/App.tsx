@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import LanguageSwitcher from './components/LanguageSwitcher'
 import VolunteerGate from './features/auth/VolunteerGate'
@@ -10,8 +10,13 @@ import SyncStatus from './features/learner/components/SyncStatus'
 type Tab = 'learn' | 'assess' | 'sessions'
 
 export default function App() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [tab, setTab] = useState<Tab>('learn')
+
+  // Keep <html lang> in sync with the active language for screen readers.
+  useEffect(() => {
+    document.documentElement.lang = i18n.language
+  }, [i18n.language])
 
   return (
     <div className="min-h-screen bg-white text-primary">
@@ -41,7 +46,7 @@ export default function App() {
                   className={`flex-1 min-h-touch flex flex-col items-center justify-center gap-1 py-2 text-xs transition-colors ${
                     tab === tabName
                       ? 'text-accent font-strong border-t-2 border-accent -mt-px'
-                      : 'text-primary/40'
+                      : 'text-primary/60'
                   }`}
                   onClick={() => setTab(tabName)}
                   aria-current={tab === tabName ? 'page' : undefined}

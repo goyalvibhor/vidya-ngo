@@ -69,6 +69,7 @@ export default function ChildSetup({ onChildReady }: Props) {
         type="text"
         className="w-full max-w-xs border-2 border-primary rounded-xl px-4 py-3 text-xl text-primary focus:outline-none focus:border-accent"
         placeholder={t('learner.child_setup.name_placeholder')}
+        aria-label={t('learner.child_setup.name_placeholder')}
         value={name}
         onChange={e => setName(e.target.value)}
         onKeyDown={e => e.key === 'Enter' && handleStart()}

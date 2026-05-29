@@ -5,7 +5,8 @@
     "label": "मुख्य नेविगेशन",
     "learn": "पढ़ाई",
     "assess": "मूल्यांकन",
-    "sessions": "सत्र"
+    "sessions": "सत्र",
+    "lang_switch": "भाषा बदलें"
   },
   "levels": {
     "beginner": "शुरुआती",

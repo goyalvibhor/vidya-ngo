@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { computeLessonScore } from '../../../lib/scoring'
 import { useSpeech } from '../hooks/useSpeech'
 import type { LessonContent } from '../content/reading-bundles'
 
@@ -21,8 +22,7 @@ export default function LessonCard({ content, onComplete }: Props) {
   const advance = (recognized: boolean) => {
     const newRecognized = recognized ? recognizedCount + 1 : recognizedCount
     if (isLast) {
-      const score = Math.round((newRecognized / content.items.length) * 100)
-      onComplete(score)
+      onComplete(computeLessonScore(newRecognized, content.items.length))
     } else {
       if (recognized) setRecognizedCount(c => c + 1)
       setItemIndex(i => i + 1)
@@ -39,7 +39,7 @@ export default function LessonCard({ content, onComplete }: Props) {
         {content.instruction}
       </button>
 
-      <p className="text-sm text-primary/50">
+      <p className="text-sm text-primary/60">
         {t('learner.lesson_loop.lesson_progress', {
           current: itemIndex + 1,
           total: content.items.length,
@@ -57,7 +57,7 @@ export default function LessonCard({ content, onComplete }: Props) {
         <span className="text-xl text-primary/70 text-center">{item.supportText}</span>
       </button>
 
-      <p className="text-sm text-primary/40">{t('learner.lesson_loop.tap_to_hear')}</p>
+      <p className="text-sm text-primary/60">{t('learner.lesson_loop.tap_to_hear')}</p>
 
       <div className="flex gap-4 mt-2">
         <button

@@ -35,6 +35,10 @@ test('re-serves the lesson with the lowest score below threshold', () => {
   assert.equal(pickNextLesson(lessons, progress), 1)
 })
 
+test('returns -1 for empty lessons array', () => {
+  assert.equal(pickNextLesson([], []), -1)
+})
+
 test('unstarted lesson takes priority over a needs-work lesson', () => {
   const progress = [
     { lesson_id: 'l1', score: 10, status: 'completed' }, // needs work

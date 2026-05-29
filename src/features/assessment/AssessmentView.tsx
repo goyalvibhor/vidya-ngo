@@ -149,7 +149,7 @@ export default function AssessmentView() {
         <h2 className="text-xl font-strong text-primary">{t('assessment.heading')}</h2>
         <p className="text-sm text-primary/60">{t('assessment.pick_child')}</p>
         {children.length === 0 && (
-          <p className="text-primary/40 text-sm py-8 text-center">{t('assessment.no_children')}</p>
+          <p className="text-primary/60 text-sm py-8 text-center">{t('assessment.no_children')}</p>
         )}
         {children.map(child => (
           <button
@@ -194,7 +194,7 @@ export default function AssessmentView() {
           <button className="text-sm text-accent underline min-h-touch px-1" onClick={() => setPhase({ name: 'pick_child' })}>
             {t('assessment.back')}
           </button>
-          <p className="text-sm text-primary/40">
+          <p className="text-sm text-primary/60">
             {t('assessment.step_of', { step: phase.levelIndex + 1, total: ASSESSMENT_ITEMS.length })}
           </p>
         </div>
@@ -208,9 +208,9 @@ export default function AssessmentView() {
           <span className={`${isLongText ? 'text-2xl leading-relaxed' : 'text-7xl leading-none'} font-strong text-primary text-center`}>
             {item.display}
           </span>
-          <span className="text-xs text-primary/40">{t('learner.lesson_loop.tap_to_hear')}</span>
+          <span className="text-xs text-primary/60">{t('learner.lesson_loop.tap_to_hear')}</span>
         </button>
-        <p className="text-center text-sm text-primary/50">
+        <p className="text-center text-sm text-primary/60">
           {t(`levels.${item.level_key}`)} {t('assessment.level_label')}
         </p>
         <div className="flex gap-3">
@@ -252,7 +252,7 @@ export default function AssessmentView() {
           {saving ? '...' : t('assessment.save_btn')}
         </button>
         <button
-          className="text-sm text-primary/40 underline min-h-touch px-2"
+          className="text-sm text-primary/60 underline min-h-touch px-2"
           onClick={() => setPhase({ name: 'pick_child' })}
         >
           {t('assessment.back')}

@@ -86,7 +86,7 @@ export default function VolunteerGate({ children }: Props) {
 
   if (status === 'loading') {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center text-primary/40">
+      <div className="min-h-[60vh] flex items-center justify-center text-primary/60">
         {t('auth.loading')}
       </div>
     )
@@ -100,6 +100,7 @@ export default function VolunteerGate({ children }: Props) {
           type="email"
           className="border-2 border-primary rounded-xl px-4 py-3 text-lg text-primary focus:outline-none focus:border-accent"
           placeholder={t('auth.email_placeholder')}
+          aria-label={t('auth.email_placeholder')}
           value={email}
           onChange={event => setEmail(event.target.value)}
           autoComplete="email"
@@ -109,6 +110,7 @@ export default function VolunteerGate({ children }: Props) {
           type="password"
           className="border-2 border-primary rounded-xl px-4 py-3 text-lg text-primary focus:outline-none focus:border-accent"
           placeholder={t('auth.password_placeholder')}
+          aria-label={t('auth.password_placeholder')}
           value={password}
           onChange={event => setPassword(event.target.value)}
           autoComplete="current-password"

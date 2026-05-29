@@ -169,13 +169,13 @@ export default function VolunteerView() {
             <button
               key={profile.id}
               className={`min-h-touch w-full flex justify-between items-center px-4 py-3 rounded-xl border-2 active:scale-95 transition-transform ${
-                present ? 'border-accent bg-accent/5 text-primary' : 'border-primary/20 bg-white text-primary/40'
+                present ? 'border-accent bg-accent/5 text-primary' : 'border-primary/20 bg-white text-primary/60'
               }`}
               onClick={() => togglePresence(profile.id)}
               aria-pressed={present}
             >
               <span className="font-strong">{profile.name}</span>
-              <span className={`text-sm ${present ? 'text-accent' : 'text-primary/40'}`}>
+              <span className={`text-sm ${present ? 'text-accent' : 'text-primary/60'}`}>
                 {present ? t('volunteer.present') : t('volunteer.absent')}
               </span>
             </button>
@@ -200,7 +200,7 @@ export default function VolunteerView() {
     <div className="flex flex-col gap-4">
       <h2 className="text-xl font-strong text-primary">{t('volunteer.groups_heading')}</h2>
       {groups.length === 0 && (
-        <p className="text-primary/40 text-sm py-8 text-center">{t('volunteer.no_children')}</p>
+        <p className="text-primary/60 text-sm py-8 text-center">{t('volunteer.no_children')}</p>
       )}
       {groups.map(group => {
         const levelKey = group.level?.name.toLowerCase() ?? null
@@ -211,7 +211,7 @@ export default function VolunteerView() {
                 <p className="font-strong text-primary">
                   {group.level ? t(`levels.${levelKey}`) : t('volunteer.unplaced')}
                 </p>
-                <p className="text-sm text-primary/50">
+                <p className="text-sm text-primary/60">
                   {t('volunteer.children_count', { count: group.children.length })}
                 </p>
               </div>

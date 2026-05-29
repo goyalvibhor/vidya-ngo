@@ -4,7 +4,7 @@ module.exports = {
     extend: {
       colors: {
         primary: '#0f172a', // high contrast navy
-        accent: '#0ea5a4'
+        accent: '#007a7a' // darkened for WCAG AA: 5.17:1 against white
       },
       spacing: {
         touch: '3rem' // large touch spacing for components
