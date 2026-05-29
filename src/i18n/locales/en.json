@@ -1,0 +1,36 @@
+{
+  "welcome": "Welcome to Vidya",
+  "scaffold_info": "Learning platform for every child",
+  "levels": {
+    "letter": "Letter"
+  },
+  "learner": {
+    "child_setup": {
+      "heading": "Who's learning today?",
+      "name_placeholder": "Enter name",
+      "start_btn": "Start Learning"
+    },
+    "lesson_loop": {
+      "level_label": "Your level",
+      "lesson_of": "Lesson {{current}} of {{total}}",
+      "lesson_progress": "{{current}} of {{total}}",
+      "tap_to_hear": "Tap to hear",
+      "got_it": "Got it!",
+      "skip": "Skip",
+      "complete_heading": "Great job!",
+      "complete_body": "You finished all lessons for today.",
+      "start_over": "Do it again",
+      "switch_child": "Switch learner"
+    },
+    "lessons": {
+      "abc": { "title": "Letters A, B, C" },
+      "def": { "title": "Letters D, E, F" },
+      "ghi": { "title": "Letters G, H, I" }
+    }
+  },
+  "sync": {
+    "synced": "Synced",
+    "pending": "{{count}} pending",
+    "offline": "Offline"
+  }
+}

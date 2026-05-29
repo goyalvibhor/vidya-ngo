@@ -1,0 +1,36 @@
+{
+  "welcome": "विद्या में आपका स्वागत है",
+  "scaffold_info": "हर बच्चे के लिए सीखने का मंच",
+  "levels": {
+    "letter": "अक्षर"
+  },
+  "learner": {
+    "child_setup": {
+      "heading": "आज कौन पढ़ रहा है?",
+      "name_placeholder": "नाम लिखें",
+      "start_btn": "पढ़ना शुरू करें"
+    },
+    "lesson_loop": {
+      "level_label": "आपका स्तर",
+      "lesson_of": "पाठ {{current}} / {{total}}",
+      "lesson_progress": "{{current}} / {{total}}",
+      "tap_to_hear": "सुनने के लिए छुएं",
+      "got_it": "समझ गया!",
+      "skip": "छोड़ें",
+      "complete_heading": "शाबाश!",
+      "complete_body": "आपने आज के सभी पाठ पूरे कर लिए।",
+      "start_over": "फिर करें",
+      "switch_child": "दूसरा छात्र"
+    },
+    "lessons": {
+      "abc": { "title": "अक्षर A, B, C" },
+      "def": { "title": "अक्षर D, E, F" },
+      "ghi": { "title": "अक्षर G, H, I" }
+    }
+  },
+  "sync": {
+    "synced": "सिंक हो गया",
+    "pending": "{{count}} बाकी",
+    "offline": "ऑफलाइन"
+  }
+}
