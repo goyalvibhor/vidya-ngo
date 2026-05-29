@@ -113,6 +113,43 @@ Scope everything to the volunteer's site(s) via RLS; add tests proving cross-sit
 Restate first, commit, stop.
 ```
 
+### Session 9.5 — Volunteer progress view ("Did this child improve?")
+```
+Read docs/SPEC_FEATURES.md section 3.7, then docs/SPEC.md sections 1 and 3.3, and the
+Definition of Done in CLAUDE.md.
+
+Build the volunteer progress view as one vertical slice. A volunteer opens a child's profile
+(or taps "Progress" from the grouped session view) and sees a single plain-language progress
+screen, per subject. Requirements:
+
+- Headline in WORDS, not numbers: e.g. "Moved from Word to Paragraph" with an up-arrow icon,
+  or "Still at Word level - keep practising" if no movement since the last assessment, or a
+  down-arrow case if the level dropped. Derive previous level from the prior assessment row for
+  that child+subject; current level from enrollments.
+- A horizontal level ladder (Beginner -> Letter -> Word -> Paragraph -> Story for Reading; the
+  Math ladder for Math) with the child's current position marked, using the app's existing
+  color-coded level system. The position must be readable spatially without reading text.
+- Recent activity as an icon + count (e.g. "12 lessons this week"), NOT a table, NOT a chart,
+  NO percentages, NO axes.
+- Tapping the headline plays it aloud via the existing audio/i18n setup, in the active language.
+
+Data: read only from assessments, enrollments, and progress. Do NOT add new tables. Build the
+screen as a reusable component, because the Phase 2 parent view (3.10) will render it read-only.
+
+Constraints (all part of done):
+- Works fully offline from the Dexie mirror; no network call to render.
+- Every string via i18n; verify in both languages. No hardcoded colors - use Tailwind tokens.
+- AA contrast and 48x48dp tap targets; do not rely on color alone (pair every color with an
+  icon or position).
+- RLS unchanged but verify scope: a volunteer sees only their site's children; reuse existing
+  policies, add a test proving cross-site access is blocked for this screen's queries.
+- Unit-test the level-movement derivation (up / same / down / first-assessment-only cases).
+
+Restate the slice and flag any ambiguity before coding. When done: npm run build passes,
+tests pass, the screen renders offline with a correct ladder position, commit, and stop.
+Add a checked task line for 3.7 under the relevant section of docs/tasks/phase-1.md.
+```
+
 ### Session 10 — Localization, accessibility, CI, release
 ```
 Read docs/tasks/phase-1.md sections 6 and 7.

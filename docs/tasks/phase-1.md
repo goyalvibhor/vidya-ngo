@@ -44,6 +44,13 @@ Work top to bottom. Each task is a single agent session: restate the slice, impl
 - [ ] Create a `session` and mark `attendance` (present/absent) per child, offline.
 - [ ] Scope everything to the volunteer's site(s) via RLS; add per-role tests proving a volunteer cannot read another site's children.
 
+## 5.5 Volunteer progress view — feature 3.7 (see SPEC_FEATURES.md)
+
+- [ ] Build a reusable per-child, per-subject progress screen: plain-language headline (up/same/down), level ladder with current position marked, recent-activity icon + count. No charts, numbers, or percentages.
+- [ ] Derive previous level from the prior assessment row; current from enrollments. Read-only from assessments/enrollments/progress; no new tables.
+- [ ] Headline is audio-playable and localized; color-coded levels never rely on color alone.
+- [ ] Works fully offline; unit-test the up/same/down/first-assessment cases; add a cross-site RLS test for this screen's queries.
+
 ## 6. Localization + accessibility pass
 
 - [ ] Confirm zero hardcoded user-facing strings; run all core flows in both `en` and the pilot language.
