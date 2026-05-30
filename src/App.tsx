@@ -30,33 +30,37 @@ export default function App() {
 
       {/* Bottom padding makes room for the fixed tab bar */}
       <main className="max-w-lg mx-auto p-4 pb-24">
-        <VolunteerGate>
-          <>
-            {tab === 'learn' && <LearnerView />}
+        {/* Learn is always available — children do lessons offline on a shared
+            device with no volunteer signed in. Only volunteer/admin tools sit
+            behind authentication. */}
+        {tab === 'learn' && <LearnerView />}
+
+        {(tab === 'assess' || tab === 'sessions') && (
+          <VolunteerGate>
             {tab === 'assess' && <AssessmentView />}
             {tab === 'sessions' && <VolunteerView />}
+          </VolunteerGate>
+        )}
 
-            <nav
-              className="fixed bottom-0 left-0 right-0 bg-white border-t border-primary/10 flex z-10"
-              aria-label={t('nav.label')}
+        <nav
+          className="fixed bottom-0 left-0 right-0 bg-white border-t border-primary/10 flex z-10"
+          aria-label={t('nav.label')}
+        >
+          {(['learn', 'assess', 'sessions'] as const).map(tabName => (
+            <button
+              key={tabName}
+              className={`flex-1 min-h-touch flex flex-col items-center justify-center gap-1 py-2 text-xs transition-colors ${
+                tab === tabName
+                  ? 'text-accent font-strong border-t-2 border-accent -mt-px'
+                  : 'text-primary/60'
+              }`}
+              onClick={() => setTab(tabName)}
+              aria-current={tab === tabName ? 'page' : undefined}
             >
-              {(['learn', 'assess', 'sessions'] as const).map(tabName => (
-                <button
-                  key={tabName}
-                  className={`flex-1 min-h-touch flex flex-col items-center justify-center gap-1 py-2 text-xs transition-colors ${
-                    tab === tabName
-                      ? 'text-accent font-strong border-t-2 border-accent -mt-px'
-                      : 'text-primary/60'
-                  }`}
-                  onClick={() => setTab(tabName)}
-                  aria-current={tab === tabName ? 'page' : undefined}
-                >
-                  {t(`nav.${tabName}`)}
-                </button>
-              ))}
-            </nav>
-          </>
-        </VolunteerGate>
+              {t(`nav.${tabName}`)}
+            </button>
+          ))}
+        </nav>
       </main>
     </div>
   )

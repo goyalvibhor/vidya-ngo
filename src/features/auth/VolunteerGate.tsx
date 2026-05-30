@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Session } from '@supabase/supabase-js'
-import { getCurrentVolunteerProfile, type VolunteerProfile } from '../../lib/auth'
+import { getCurrentVolunteerProfile, clearCachedProfile, type VolunteerProfile } from '../../lib/auth'
 import { supabase } from '../../lib/supabaseClient'
 
 interface Props {
@@ -77,6 +77,7 @@ export default function VolunteerGate({ children }: Props) {
 
   const handleSignOut = async () => {
     if (!supabase) return
+    clearCachedProfile()
     await supabase.auth.signOut()
   }
 
@@ -139,5 +140,20 @@ export default function VolunteerGate({ children }: Props) {
     )
   }
 
-  return <>{children}</>
+  return (
+    <div>
+      <div className="flex items-center justify-between gap-3 mb-4 text-sm">
+        <span className="text-primary/60 truncate">
+          {t('auth.signed_in_as', { name: profile.name })}
+        </span>
+        <button
+          className="min-h-touch shrink-0 text-accent underline px-2"
+          onClick={handleSignOut}
+        >
+          {t('auth.sign_out')}
+        </button>
+      </div>
+      {children}
+    </div>
+  )
 }
