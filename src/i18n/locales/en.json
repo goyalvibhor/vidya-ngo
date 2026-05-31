@@ -73,6 +73,16 @@
     "absent": "Absent",
     "suggested": "Suggested:",
     "back_to_groups": "Back to groups",
+    "progress": {
+      "moved_up":    "Moved from {{from}} to {{to}} ↑",
+      "moved_down":  "Moved from {{from}} to {{to}} — needs support ↓",
+      "same":        "Still at {{level}} level — keep practising",
+      "first":       "First assessment — now at {{level}} level",
+      "lessons_this_week": "{{count}} lessons this week",
+      "level_ladder_label": "Level ladder",
+      "tap_to_hear_headline": "Tap to hear progress",
+      "view_progress_for": "View progress for {{name}}"
+    },
     "activities": {
       "beginner": "Listen to sounds. Point to letters in the environment.",
       "letter": "Read letter cards aloud. Match letters to pictures.",
