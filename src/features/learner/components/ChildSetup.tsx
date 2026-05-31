@@ -6,9 +6,10 @@ import { DEFAULT_READING_LEVEL_ID } from '../content/reading-bundles'
 
 interface Props {
   onChildReady: (childId: string) => void
+  onBatchMode?: () => void
 }
 
-export default function ChildSetup({ onChildReady }: Props) {
+export default function ChildSetup({ onChildReady, onBatchMode }: Props) {
   const { t } = useTranslation()
   const [name, setName] = useState('')
   const [consent, setConsent] = useState(false)
@@ -98,6 +99,15 @@ export default function ChildSetup({ onChildReady }: Props) {
       >
         {t('learner.child_setup.start_btn')}
       </button>
+
+      {onBatchMode && (
+        <button
+          className="text-sm text-accent underline min-h-touch px-2"
+          onClick={onBatchMode}
+        >
+          {t('learner.child_setup.add_multiple')}
+        </button>
+      )}
     </div>
   )
 }

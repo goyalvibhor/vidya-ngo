@@ -5,7 +5,7 @@
     "label": "Main navigation",
     "learn": "Learn",
     "assess": "Assess",
-    "sessions": "Sessions",
+    "sessions": "Attendance",
     "lang_switch": "Switch language"
   },
   "levels": {
@@ -21,7 +21,18 @@
       "name_placeholder": "Enter name",
       "consent_label": "Permission given to save this child's progress.",
       "name_required": "Please enter a name",
-      "start_btn": "Start Learning"
+      "start_btn": "Start Learning",
+      "add_multiple": "Adding many children? Add them all at once →"
+    },
+    "batch_setup": {
+      "heading": "Add children",
+      "instructions": "Type one name per line, or separate with commas. All children start at Beginner level.",
+      "placeholder": "Arjun\nPriya\nRavi",
+      "preview": "{{count}} children to add",
+      "names_required": "Please enter at least one name",
+      "save_btn": "Add {{count}} children",
+      "saving": "Saving…",
+      "cancel": "Cancel"
     },
     "lesson_loop": {
       "level_label": "Your level",

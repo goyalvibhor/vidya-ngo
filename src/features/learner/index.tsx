@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { db, type ChildProfile } from '../../lib/db'
 import ChildSetup from './components/ChildSetup'
+import BatchChildSetup from './components/BatchChildSetup'
 import LessonLoop from './components/LessonLoop'
 import ErrorBoundary from '../../ui/ErrorBoundary'
 
@@ -11,6 +12,7 @@ export default function LearnerView() {
     () => localStorage.getItem(CURRENT_CHILD_KEY)
   )
   const [child, setChild] = useState<ChildProfile | null>(null)
+  const [mode, setMode] = useState<'single' | 'batch'>('single')
 
   useEffect(() => {
     if (!childId) {
@@ -40,7 +42,15 @@ export default function LearnerView() {
   }
 
   if (!child) {
-    return <ChildSetup onChildReady={handleChildReady} />
+    if (mode === 'batch') {
+      return (
+        <BatchChildSetup
+          onDone={id => { setMode('single'); handleChildReady(id) }}
+          onCancel={() => setMode('single')}
+        />
+      )
+    }
+    return <ChildSetup onChildReady={handleChildReady} onBatchMode={() => setMode('batch')} />
   }
 
   return (
