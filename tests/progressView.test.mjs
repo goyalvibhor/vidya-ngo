@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { createRequire } from 'node:module'
 
 const require = createRequire(import.meta.url)
-const { computeMovement, getWeeklyLessonCount, buildHeadlineKey } = require('../.tmp-tests/progressView.js')
+const { computeMovement, getWeeklyLessonCount, buildHeadlineKey } = require('../.tmp-tests/lib/progressView.js')
 
 // ---------------------------------------------------------------------------
 // Shared fixtures

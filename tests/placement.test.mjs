@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { createRequire } from 'node:module'
 
 const require = createRequire(import.meta.url)
-const { computePlacementLevel, computeLevelMovement } = require('../.tmp-tests/placement.js')
+const { computePlacementLevel, computeLevelMovement } = require('../.tmp-tests/lib/placement.js')
 
 test('places child at highest passed level', () => {
   const results = [

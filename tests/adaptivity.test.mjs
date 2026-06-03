@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { createRequire } from 'node:module'
 
 const require = createRequire(import.meta.url)
-const { pickNextLesson, MASTERY_THRESHOLD } = require('../.tmp-tests/adaptivity.js')
+const { pickNextLesson, MASTERY_THRESHOLD } = require('../.tmp-tests/lib/adaptivity.js')
 
 const lessons = ['l1', 'l2', 'l3']
 

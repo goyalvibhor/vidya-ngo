@@ -119,5 +119,32 @@
     "pending": "{{count}} pending",
     "offline": "Offline",
     "failed": "Sync failed"
+  },
+  "track2": {
+    "loop": {
+      "loading": "Loading…",
+      "error": "Something went wrong. Please try again.",
+      "offline": "You need a connection to start. Try again in a moment.",
+      "concept_of": "Concept {{current}} of {{total}}",
+      "step_of": "Step {{current}} of {{total}}",
+      "worked_example": "Watch how it works",
+      "next_step": "Next step",
+      "next": "Next",
+      "guided": "Let's practise together",
+      "independent": "Now try on your own",
+      "check_answer": "Check",
+      "try_again": "Try again",
+      "wrong_gentle": "Not quite — let's try again.",
+      "correct": "Correct! Well done!",
+      "mastered": "Great work! You've mastered this.",
+      "not_mastered": "Good effort! Let's practise a little more.",
+      "checktest_heading": "Topic check",
+      "checktest_passed": "You passed! Excellent work!",
+      "checktest_failed": "Keep going — you're doing great!",
+      "retry_checktest": "Try the check again",
+      "next_topic": "Start next topic",
+      "topic_complete": "Topic complete!",
+      "gap_closed": "You are now working at Grade {{grade}} level."
+    }
   }
 }

@@ -119,5 +119,32 @@
     "pending": "{{count}} बाकी",
     "offline": "ऑफलाइन",
     "failed": "सिंक विफल"
+  },
+  "track2": {
+    "loop": {
+      "loading": "लोड हो रहा है…",
+      "error": "कुछ गलत हुआ। कृपया फिर से प्रयास करें।",
+      "offline": "शुरू करने के लिए इंटरनेट चाहिए। एक पल में फिर से प्रयास करें।",
+      "concept_of": "पाठ {{current}} / {{total}}",
+      "step_of": "चरण {{current}} / {{total}}",
+      "worked_example": "देखो कैसे करते हैं",
+      "next_step": "अगला चरण",
+      "next": "आगे",
+      "guided": "साथ मिलकर अभ्यास करें",
+      "independent": "अब खुद करके देखो",
+      "check_answer": "जाँचें",
+      "try_again": "फिर से प्रयास करें",
+      "wrong_gentle": "लगभग सही — एक बार और प्रयास करें।",
+      "correct": "सही! बहुत अच्छा!",
+      "mastered": "शाबाश! आपने यह सीख लिया।",
+      "not_mastered": "अच्छा प्रयास! थोड़ा और अभ्यास करें।",
+      "checktest_heading": "विषय की जाँच",
+      "checktest_passed": "आप पास हो गए! बहुत बढ़िया!",
+      "checktest_failed": "आगे बढ़ते रहो — आप अच्छा कर रहे हो!",
+      "retry_checktest": "जाँच फिर से दें",
+      "next_topic": "अगला विषय शुरू करें",
+      "topic_complete": "विषय पूरा!",
+      "gap_closed": "अब आप कक्षा {{grade}} के स्तर पर काम कर रहे हैं।"
+    }
   }
 }
