@@ -8,7 +8,7 @@ const {
   pushOrderedQueue,
   shouldApplyRemoteActivity,
   syncOnce,
-} = require('../.tmp-tests/syncCore.js')
+} = require('../.tmp-tests/lib/syncCore.js')
 
 function createStore(seed = {}) {
   const state = {

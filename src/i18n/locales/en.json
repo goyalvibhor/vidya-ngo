@@ -5,7 +5,7 @@
     "label": "Main navigation",
     "learn": "Learn",
     "assess": "Assess",
-    "sessions": "Sessions",
+    "sessions": "Attendance",
     "lang_switch": "Switch language"
   },
   "levels": {
@@ -21,7 +21,18 @@
       "name_placeholder": "Enter name",
       "consent_label": "Permission given to save this child's progress.",
       "name_required": "Please enter a name",
-      "start_btn": "Start Learning"
+      "start_btn": "Start Learning",
+      "add_multiple": "Adding many children? Add them all at once →"
+    },
+    "batch_setup": {
+      "heading": "Add children",
+      "instructions": "Type one name per line, or separate with commas. All children start at Beginner level.",
+      "placeholder": "Arjun\nPriya\nRavi",
+      "preview": "{{count}} children to add",
+      "names_required": "Please enter at least one name",
+      "save_btn": "Add {{count}} children",
+      "saving": "Saving…",
+      "cancel": "Cancel"
     },
     "lesson_loop": {
       "level_label": "Your level",
@@ -73,6 +84,16 @@
     "absent": "Absent",
     "suggested": "Suggested:",
     "back_to_groups": "Back to groups",
+    "progress": {
+      "moved_up":    "Moved from {{from}} to {{to}} ↑",
+      "moved_down":  "Moved from {{from}} to {{to}} — needs support ↓",
+      "same":        "Still at {{level}} level — keep practising",
+      "first":       "First assessment — now at {{level}} level",
+      "lessons_this_week": "{{count}} lessons this week",
+      "level_ladder_label": "Level ladder",
+      "tap_to_hear_headline": "Tap to hear progress",
+      "view_progress_for": "View progress for {{name}}"
+    },
     "activities": {
       "beginner": "Listen to sounds. Point to letters in the environment.",
       "letter": "Read letter cards aloud. Match letters to pictures.",
@@ -98,5 +119,32 @@
     "pending": "{{count}} pending",
     "offline": "Offline",
     "failed": "Sync failed"
+  },
+  "track2": {
+    "loop": {
+      "loading": "Loading…",
+      "error": "Something went wrong. Please try again.",
+      "offline": "You need a connection to start. Try again in a moment.",
+      "concept_of": "Concept {{current}} of {{total}}",
+      "step_of": "Step {{current}} of {{total}}",
+      "worked_example": "Watch how it works",
+      "next_step": "Next step",
+      "next": "Next",
+      "guided": "Let's practise together",
+      "independent": "Now try on your own",
+      "check_answer": "Check",
+      "try_again": "Try again",
+      "wrong_gentle": "Not quite — let's try again.",
+      "correct": "Correct! Well done!",
+      "mastered": "Great work! You've mastered this.",
+      "not_mastered": "Good effort! Let's practise a little more.",
+      "checktest_heading": "Topic check",
+      "checktest_passed": "You passed! Excellent work!",
+      "checktest_failed": "Keep going — you're doing great!",
+      "retry_checktest": "Try the check again",
+      "next_topic": "Start next topic",
+      "topic_complete": "Topic complete!",
+      "gap_closed": "You are now working at Grade {{grade}} level."
+    }
   }
 }

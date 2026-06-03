@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { createRequire } from 'node:module'
 
 const require = createRequire(import.meta.url)
-const { computeLessonScore } = require('../.tmp-tests/scoring.js')
+const { computeLessonScore } = require('../.tmp-tests/lib/scoring.js')
 
 test('score is 100 when all items recognized', () => {
   assert.equal(computeLessonScore(3, 3), 100)

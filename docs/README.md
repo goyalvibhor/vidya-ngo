@@ -16,6 +16,13 @@ Planning and reference docs for the Vidya education platform. These are written 
 8. **`SCAFFOLD_PROMPTS.md`** — ordered, copy-paste Claude Code session prompts to actually build it.
 9. **`tasks/`** — per-phase checklists (`phase-0.md`, `phase-1.md`, …); work the active phase only.
 
+## Tracks
+
+This project has multiple learner products under one mission:
+- **Track 1 — Foundational FLN** (the docs listed above): out-of-school/pre-literate children, offline-first, volunteer-led.
+- **Track 2 — Gap-Closing Numeracy** (`track2-gap-closing/`): class 1–5 government-school children behind grade level; online-first; NIPUN/NCERT-anchored. Start at `track2-gap-closing/README.md`.
+- **Track 3 — Advanced Mastery** (future): deeper subject mastery past grade level; decisions captured in planning, own doc set to come.
+
 ## Conventions
 
 - Docs are the agents' memory. When a decision changes, update the relevant doc and reflect project-wide changes in `CLAUDE.md`. Stale docs produce wrong code.

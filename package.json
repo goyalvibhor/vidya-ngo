@@ -10,7 +10,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "tsc src/lib/syncCore.ts src/lib/adaptivity.ts src/lib/placement.ts src/lib/volunteerGrouping.ts src/lib/scoring.ts --target ES2020 --module CommonJS --outDir .tmp-tests --skipLibCheck && node --test tests/*.mjs",
+    "test": "tsc src/lib/syncCore.ts src/lib/adaptivity.ts src/lib/placement.ts src/lib/volunteerGrouping.ts src/lib/scoring.ts src/lib/progressView.ts src/lib/numeracyChecker.ts src/features/track2/lib/sessionCache.ts src/features/track2/lib/answerQueue.ts --rootDir src --target ES2020 --module CommonJS --outDir .tmp-tests --skipLibCheck && node --test tests/*.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { createRequire } from 'node:module'
 
 const require = createRequire(import.meta.url)
-const { groupChildrenByLevel } = require('../.tmp-tests/volunteerGrouping.js')
+const { groupChildrenByLevel } = require('../.tmp-tests/lib/volunteerGrouping.js')
 
 test('groups children by level', () => {
   const entries = [

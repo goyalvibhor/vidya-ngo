@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { db, type ChildProfile, type Level } from '../../lib/db'
 import { pushSync } from '../../lib/sync'
+import ChildProgressView from './components/ChildProgressView'
 
 interface ChildWithLevel {
   profile: ChildProfile
@@ -26,6 +27,7 @@ export default function VolunteerView() {
   const [groups, setGroups] = useState<LevelGroupUI[]>([])
   const [loading, setLoading] = useState(true)
   const [attendance, setAttendance] = useState<AttendanceState | null>(null)
+  const [progressChild, setProgressChild] = useState<{ id: string; name: string } | null>(null)
 
   useEffect(() => {
     loadGroups()
@@ -133,6 +135,16 @@ export default function VolunteerView() {
     setAttendance(prev => prev ? { ...prev, saved: true } : null)
   }
 
+  if (progressChild) {
+    return (
+      <ChildProgressView
+        childId={progressChild.id}
+        childName={progressChild.name}
+        onBack={() => setProgressChild(null)}
+      />
+    )
+  }
+
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[40vh] text-primary/30">
@@ -224,9 +236,15 @@ export default function VolunteerView() {
             </div>
             <div className="px-4 py-2 flex flex-wrap gap-2">
               {group.children.map(({ profile }) => (
-                <span key={profile.id} className="text-sm bg-primary/5 text-primary rounded-full px-3 py-1">
+                <button
+                  key={profile.id}
+                  className="text-sm bg-primary/5 text-primary rounded-full px-3 py-1 min-h-touch flex items-center gap-1 active:bg-primary/10 transition-colors"
+                  onClick={() => setProgressChild({ id: profile.id, name: profile.name })}
+                  aria-label={t('volunteer.progress.view_progress_for', { name: profile.name })}
+                >
                   {profile.name}
-                </span>
+                  <span className="text-accent text-xs" aria-hidden="true">→</span>
+                </button>
               ))}
             </div>
           </div>
