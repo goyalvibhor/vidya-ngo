@@ -6,17 +6,29 @@ import LearnerView from './features/learner'
 import AssessmentView from './features/assessment/AssessmentView'
 import VolunteerView from './features/volunteer/VolunteerView'
 import SyncStatus from './features/learner/components/SyncStatus'
+import NumeracyTrack from './features/track2/NumeracyTrack'
+import { db, type ChildProfile } from './lib/db'
 
-type Tab = 'learn' | 'assess' | 'sessions'
+const CURRENT_CHILD_KEY = 'vidya_current_child_id'
+
+type Tab = 'learn' | 'numeracy' | 'assess' | 'sessions'
 
 export default function App() {
   const { t, i18n } = useTranslation()
   const [tab, setTab] = useState<Tab>('learn')
+  const [currentChild, setCurrentChild] = useState<ChildProfile | null>(null)
 
   // Keep <html lang> in sync with the active language for screen readers.
   useEffect(() => {
     document.documentElement.lang = i18n.language
   }, [i18n.language])
+
+  // Track the currently active child so the Numeracy tab can use it.
+  useEffect(() => {
+    const id = localStorage.getItem(CURRENT_CHILD_KEY)
+    if (!id) { setCurrentChild(null); return }
+    db.child_profiles.get(id).then(p => setCurrentChild(p ?? null))
+  }, [tab])
 
   return (
     <div className="min-h-screen bg-white text-primary">
@@ -35,6 +47,12 @@ export default function App() {
             behind authentication. */}
         {tab === 'learn' && <LearnerView />}
 
+        {tab === 'numeracy' && (
+          currentChild
+            ? <NumeracyTrack child={currentChild} />
+            : <LearnerView />
+        )}
+
         {(tab === 'assess' || tab === 'sessions') && (
           <VolunteerGate>
             {tab === 'assess' && <AssessmentView />}
@@ -46,7 +64,7 @@ export default function App() {
           className="fixed bottom-0 left-0 right-0 bg-white border-t border-primary/10 flex z-10"
           aria-label={t('nav.label')}
         >
-          {(['learn', 'assess', 'sessions'] as const).map(tabName => (
+          {(['learn', 'numeracy', 'assess', 'sessions'] as const).map(tabName => (
             <button
               key={tabName}
               className={`flex-1 min-h-touch flex flex-col items-center justify-center gap-1 py-2 text-xs transition-colors ${

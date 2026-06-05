@@ -23,9 +23,9 @@ Tasks below produce SQL seed files in `supabase/seed/` following the template in
 
 The loop exists but is not wired into the app shell.  This section connects the Track 2 experience from end to end so a child can open the app and reach their current topic without a developer stepping through code.
 
-- [ ] Wire app routing so that: (a) if the child has no `numeracy_learner_profile`, show `EntryPlacement`; (b) once placed, show the `NumeracyLoop` for their current topic (the lowest unmastered topic in rank order); (c) after a topic's check-test is passed, auto-advance to the next topic.
-- [ ] Build a **topic-select / progress screen** for the child: shows their current level, gap, which topics are mastered (✓), which is current, and which are locked.  Audio-supported; large tap targets.
-- [ ] Add a Track 2 entry point to the main `App.tsx` tab bar (or a separate route) so children on the parent's phone can reach their learning loop without touching the volunteer tools.
+- [x] Wire app routing so that: (a) if the child has no `numeracy_learner_profile`, show `EntryPlacement`; (b) once placed, show the `NumeracyLoop` for their current topic (the lowest unmastered topic in rank order); (c) after a topic's check-test is passed, auto-advance to the next topic.
+- [x] Build a **topic-select / progress screen** for the child: shows their current level, gap, which topics are mastered (✓), which is current, and which are locked.  Audio-supported; large tap targets.
+- [x] Add a Track 2 entry point to the main `App.tsx` tab bar (or a separate route) so children on the parent's phone can reach their learning loop without touching the volunteer tools.
 
 ---
 

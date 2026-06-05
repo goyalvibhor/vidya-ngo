@@ -4,6 +4,7 @@
   "nav": {
     "label": "Main navigation",
     "learn": "Learn",
+    "numeracy": "Numeracy",
     "assess": "Assess",
     "sessions": "Attendance",
     "lang_switch": "Switch language"
@@ -153,6 +154,25 @@
         "gap_n": "{{n}} grade gap to close",
         "closed_n": "{{n}} grade gap closed!"
       }
+    },
+    "no_sync": {
+      "heading": "Profile not synced yet",
+      "body": "Ask your volunteer to sync this profile and then try again."
+    },
+    "topic_select": {
+      "heading": "Your Learning Journey",
+      "level_label": "Your level",
+      "grade_n": "Grade {{grade}}",
+      "enrolled_label": "Class attending",
+      "gap_n_grades": "{{n}} grade(s) to close",
+      "at_grade": "At grade level!",
+      "mastered": "Mastered ✓",
+      "current": "Learning now",
+      "locked": "Locked",
+      "start_btn": "Start",
+      "continue_btn": "Continue",
+      "all_done": "Amazing! You have mastered everything!",
+      "grade_header": "Grade {{grade}}"
     },
     "loop": {
       "loading": "Loading…",
