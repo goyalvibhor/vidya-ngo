@@ -58,3 +58,5 @@ The loop exists but is not wired into the app shell.  This section connects the 
 - [ ] Gap closure across at least a 2-grade span is demonstrable at 1–3 pilot sites.
 
 When complete, create `phase-2.md` from the Phase 2 section of this folder's `ROADMAP.md`.
+
+**`phase-2.md` created — Phase 2 is underway.**

@@ -7,6 +7,7 @@ import NumeracyLoop from './components/NumeracyLoop'
 import EntryPlacement from './components/EntryPlacement'
 import TopicSelect from './components/TopicSelect'
 import ParentBriefing from './components/ParentBriefing'
+import ParentView from './components/ParentView'
 
 interface Topic {
   id: string
@@ -15,7 +16,7 @@ interface Topic {
   grade_equivalent: number
 }
 
-type View = 'loading' | 'no_server_id' | 'placement' | 'briefing' | 'topic_select' | 'loop' | 'all_done'
+type View = 'loading' | 'no_server_id' | 'placement' | 'briefing' | 'topic_select' | 'loop' | 'all_done' | 'parent'
 
 interface Props {
   child: ChildProfile
@@ -153,8 +154,13 @@ export default function NumeracyTrack({ child }: Props) {
         currentTopicId={currentTopicId ?? ''}
         enrolledGrade={enrolledGrade}
         onStartTopic={() => setView('loop')}
+        onParentView={() => setView('parent')}
       />
     )
+  }
+
+  if (view === 'parent') {
+    return <ParentView child={child} onBack={() => setView('topic_select')} />
   }
 
   if (view === 'loop' && currentTopicId) {

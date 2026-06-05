@@ -16,6 +16,7 @@ interface Props {
   currentTopicId: string
   enrolledGrade: number
   onStartTopic: () => void
+  onParentView?: () => void
 }
 
 export default function TopicSelect({
@@ -24,6 +25,7 @@ export default function TopicSelect({
   currentTopicId,
   enrolledGrade,
   onStartTopic,
+  onParentView,
 }: Props) {
   const { t } = useTranslation()
 
@@ -63,6 +65,15 @@ export default function TopicSelect({
             ? t('track2.topic_select.gap_n_grades', { n: gap })
             : t('track2.topic_select.at_grade')}
         </p>
+      {/* For parents link */}
+      {onParentView && (
+        <button
+          className="self-end text-sm text-accent underline min-h-touch px-1"
+          onClick={onParentView}
+        >
+          {t('track2.topic_select.parent_view_btn')}
+        </button>
+      )}
       </div>
 
       {/* Topic list grouped by grade */}

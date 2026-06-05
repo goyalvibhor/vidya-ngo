@@ -1,0 +1,74 @@
+# Phase 2 — Tasks (Track 2: Gap-Closing Numeracy)
+
+**Goal:** Broaden content to the full class 1–5 ladder, make parents first-class users, give admins a content management panel, and show gap-closure trends.
+
+Work top to bottom.  Each task is a single agent session.  Restate the slice, implement, test, build, commit, report.  Do not pull work from a later task without being asked.  This track is online-first — do NOT build a sync engine.
+
+---
+
+## Content authoring (Grade 4–5 ladder extension)
+
+Follows the same seed template as `004_track2_addition_no_carry.sql`.  For each topic: at least 1 worked example, ≥2 guided items, ≥4 independent items, and a topic check-test (≥4 items).  All arithmetic pre-verified in comments.
+
+- [x] Author content for **rank 13** (Grade 4: Fractions — equivalent fractions and comparing fractions) — seed file `009_track2_grade4_fractions.sql`.
+- [x] Author content for **rank 14** (Grade 5: Decimals intro — tenths, hundredths, read/write/compare decimals) — seed file `010_track2_grade5_decimals.sql`.
+- [x] Author content for **rank 15** (Grade 5: Multi-step word problems — 2-step problems using +/−/×/÷) — seed file `011_track2_grade5_word_problems.sql`.
+- [ ] Commission or record real audio for all Grade 4–5 topics in Hindi.  Update `audio_url` fields with real Supabase Storage URLs.
+
+---
+
+## Parent view (first-class)
+
+The parent view is the primary goal of Phase 2 for engagement.  It must be accessible without signing in as a volunteer, readable on a shared phone in a few seconds, and audio-supported throughout.
+
+- [x] Build a **parent home screen** (`ParentView`) for a child: shows demonstrated grade, enrolled grade, current gap, number of topics mastered, and a "keep going — {{n}} topics to grade level" message.  Read-only; no data written.  Fetches directly from Supabase using `server_user_id`.
+- [x] Add a **"how to help at home"** section inside the parent view: 3 tips per grade band (grades 0–5), localised EN + HI, each tip has an AudioButton.
+- [x] Add a **progress trend card**: shows baseline gap vs current gap as a before/after display with gap-closed delta in green.
+- [x] Add a parent entry point: "For parents →" button on the TopicSelect screen; switches NumeracyTrack to 'parent' view.
+
+---
+
+## Reassessment flow
+
+- [x] Build a **volunteer-triggered reassessment**: `EntryPlacement` gains a `kind` prop (`'baseline'`|`'reassessment'`); writes correct kind to DB. "Reassess" button added to `ChildProgressView`; reassessment flow shows inside the same view with a cancel button.
+- [x] Add **gap-closure trend** to `NumeracyGapSection`: compact timeline list of all placements (date, kind, grade, gap-at-that-time) ordered by `taken_at`.
+
+---
+
+## Admin content management panel
+
+The admin panel lets NGO staff add/edit content without touching the database directly.  Only users with `role = 'admin'` can access it.  Gate every route with an admin role check.
+
+- [x] Build an **admin topic list** (`AdminTopicsView`): lists all numeracy topics with rank, grade, concept count, item count; taps into AdminTopicDetail.
+- [x] Build an **admin topic/concept editor** (`AdminTopicDetail`): edits topic name + outcome_ref; edits concept names; add/delete items per concept.
+- [x] Build an **admin item editor** (`AdminItemEditor`): structured form for MCQ (options + radio for correct), numeric (value + hint), step (add/remove steps with prompt/value/explanation).
+- [x] Build an **audio upload flow**: file input in `AdminItemEditor` accepts MP3 ≤ 2 MB; uploads to Supabase Storage `audio` bucket, writes public URL to `audio_url`.
+- Admin tab added to App.tsx; `AdminGate` requires `role = 'admin'`.
+
+---
+
+## Analytics (privacy-respecting)
+
+- [x] Instrument **topic completion events** in `NumeracyLoop`: on check-test pass writes `numeracy_events(user_id, topic_id, event_type='topic_complete')`.  Migration `20260605000000_track2_events.sql` adds table + RLS (learner insert own, volunteer/parent/admin read, donor denied).
+- [x] Build **admin usage dashboard** (`AdminUsageView`): shows per-site aggregate — children placed, avg baseline gap, avg current gap, topic completions in last 7 days.  No per-learner data visible; all aggregates.  Toggle between Topics and Usage inside AdminPanel.
+
+---
+
+## Quality
+
+- [x] **Full i18n audit**: automated diff confirms all EN keys present in HI. Zero missing keys.
+- [x] **Performance check**: gzip bundle = 182 kB (budget: 550 kB). Below 500 kB — no lazy loading needed.
+- [x] `npm run build` passes; `npm test` passes (136 tests, 0 failures); no TypeScript errors.
+
+---
+
+## Exit criteria
+
+- [ ] Full class 1–5 ladder seeded: ranks 1–15 all have worked-example → guided → independent → check-test content in English (Hindi audio deferred to audio sprint).
+- [ ] `ParentView` shows a child's level, gap, tips, and trend; accessible from the Numeracy tab without volunteer tools.
+- [ ] Reassessment flow lets the volunteer run a new placement and see gap-closure delta.
+- [ ] Admin panel lets NGO staff add topics/items and upload audio without touching the database.
+- [ ] `numeracy_events` table tracks topic completions; admin usage dashboard shows aggregate stats per site.
+- [ ] All i18n keys translated; build and tests pass.
+
+When complete, create `phase-3.md` from the Phase 3 section of this folder's `ROADMAP.md`.

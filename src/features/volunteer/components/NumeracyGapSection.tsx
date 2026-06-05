@@ -3,12 +3,19 @@ import { useTranslation } from 'react-i18next'
 import { supabase } from '../../../lib/supabaseClient'
 import { computeGap, demonstratedLevelGrade } from '../../../lib/numeracyChecker'
 
+interface PlacementRow {
+  taken_at: string
+  kind: string
+  grade_equivalent: number
+}
+
 interface GapData {
   enrolledGrade: number
   baselineDemonstratedGrade: number
   currentDemonstratedGrade: number
   baselineGap: number
   currentGap: number
+  placements: PlacementRow[]
 }
 
 interface Props {
@@ -29,7 +36,7 @@ export default function NumeracyGapSection({ serverUserId }: Props) {
     setLoading(true)
     if (!supabase) { setLoading(false); return }
     try {
-      const [profileRes, topicsRes, passedRes, placementRes] = await Promise.all([
+      const [profileRes, topicsRes, passedRes, placementRes, allPlacementsRes] = await Promise.all([
         supabase
           .from('numeracy_learner_profile')
           .select('enrolled_grade')
@@ -48,10 +55,15 @@ export default function NumeracyGapSection({ serverUserId }: Props) {
           .from('numeracy_placements')
           .select('topic_id, taken_at')
           .eq('user_id', serverUserId)
-          .eq('kind', 'entry')
+          .eq('kind', 'baseline')
           .order('taken_at')
           .limit(1)
           .maybeSingle(),
+        supabase
+          .from('numeracy_placements')
+          .select('topic_id, taken_at, kind, numeracy_topics!inner(grade_equivalent)')
+          .eq('user_id', serverUserId)
+          .order('taken_at'),
       ])
 
       if (!profileRes.data) { setLoading(false); return }
@@ -67,12 +79,19 @@ export default function NumeracyGapSection({ serverUserId }: Props) {
         baselineDemo = topic?.grade_equivalent ?? 0
       }
 
+      const placements: PlacementRow[] = (allPlacementsRes.data ?? []).map((p: Record<string, unknown>) => ({
+        taken_at: p.taken_at as string,
+        kind: p.kind as string,
+        grade_equivalent: (p.numeracy_topics as { grade_equivalent: number } | null)?.grade_equivalent ?? 0,
+      }))
+
       setData({
         enrolledGrade: enrolled,
         baselineDemonstratedGrade: baselineDemo,
         currentDemonstratedGrade: currentDemo,
         baselineGap: computeGap(baselineDemo, enrolled),
         currentGap: computeGap(currentDemo, enrolled),
+        placements,
       })
     } catch {
       // Offline — section just won't show
@@ -132,6 +151,29 @@ export default function NumeracyGapSection({ serverUserId }: Props) {
           </p>
         </div>
       </div>
+
+      {/* Placement timeline */}
+      {data.placements.length > 0 && (
+        <div className="px-4 pb-3 border-t border-primary/10 pt-3">
+          <p className="text-xs text-primary/50 mb-2">{t('volunteer.numeracy_gap.timeline_heading')}</p>
+          <div className="space-y-1">
+            {data.placements.map((p, i) => (
+              <div key={i} className="flex justify-between text-xs text-primary/70">
+                <span>
+                  {p.kind === 'baseline'
+                    ? t('volunteer.numeracy_gap.placement_baseline')
+                    : t('volunteer.numeracy_gap.placement_reassessment')}
+                  {' '}· {p.taken_at}
+                </span>
+                <span className="font-strong">
+                  {t('volunteer.numeracy_gap.grade_n', { grade: p.grade_equivalent })}
+                  {' '}(gap {computeGap(p.grade_equivalent, data.enrolledGrade)})
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   )
 }

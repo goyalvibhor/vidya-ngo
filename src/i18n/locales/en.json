@@ -7,6 +7,7 @@
     "numeracy": "Numeracy",
     "assess": "Assess",
     "sessions": "Attendance",
+    "admin": "Admin",
     "lang_switch": "Switch language"
   },
   "levels": {
@@ -95,6 +96,7 @@
       "tap_to_hear_headline": "Tap to hear progress",
       "view_progress_for": "View progress for {{name}}"
     },
+    "reassess_btn": "Reassess {{name}}'s numeracy level",
     "numeracy_gap": {
       "heading": "Numeracy gap",
       "enrolled_label": "Class attending",
@@ -104,7 +106,10 @@
       "grade_n": "Grade {{grade}}",
       "gap_n": "{{n}} grade(s)",
       "not_placed": "Not assessed",
-      "closed_n": "{{n}} closed"
+      "closed_n": "{{n}} closed",
+      "timeline_heading": "Placement history",
+      "placement_baseline": "Baseline",
+      "placement_reassessment": "Reassessment"
     },
     "activities": {
       "beginner": "Listen to sounds. Point to letters in the environment.",
@@ -113,6 +118,52 @@
       "paragraph": "Read two sentences. Ask: what happened?",
       "story": "Read a short story. Retell in your own words."
     }
+  },
+  "admin": {
+    "sign_in_heading": "Admin sign in",
+    "admin_required": "This area requires an admin account.",
+    "topics_heading": "Numeracy Topics",
+    "back_to_topics": "Back to topics",
+    "topic_meta": "Topic details",
+    "topic_name_placeholder": "Topic name",
+    "outcome_ref_placeholder": "NCERT/NIPUN outcome reference",
+    "save_topic": "Save topic",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "add_item": "Add item",
+    "edit_item": "Edit item",
+    "confirm_delete_concept": "Delete this concept and all its items?",
+    "confirm_delete_item": "Delete this item?",
+    "item_type": "Item type",
+    "item_role": "Role",
+    "prompt_label": "Question / prompt",
+    "prompt_placeholder": "Enter the question shown to the child",
+    "mcq_options": "Options (select the correct one)",
+    "correct_value": "Correct answer value",
+    "hint_placeholder": "Hint shown on wrong answer (optional)",
+    "steps": "Steps",
+    "step_prompt_placeholder": "Step prompt",
+    "step_value_placeholder": "Expected numeric answer",
+    "step_explanation_placeholder": "Explanation shown after this step (optional)",
+    "add_step": "Add step",
+    "remove": "Remove",
+    "language": "Language",
+    "audio_label": "Audio file (MP3)",
+    "current_audio": "Current",
+    "audio_hint": "Upload an MP3 ≤ 2 MB. Replaces existing audio URL.",
+    "audio_too_large": "Audio file must be 2 MB or smaller.",
+    "save_item": "Save item",
+    "saving": "Saving…",
+    "usage_heading": "Usage Dashboard",
+    "refresh": "Refresh",
+    "total_completions_this_week": "topics completed this week (all sites)",
+    "no_data": "No data yet — children need to complete topics for stats to appear.",
+    "children_placed": "children placed",
+    "avg_baseline_gap": "Avg baseline gap",
+    "avg_current_gap": "Avg current gap",
+    "completions_this_week": "Completions (7 days)"
   },
   "auth": {
     "heading": "Volunteer sign in",
@@ -134,6 +185,9 @@
   },
   "track2": {
     "placement": {
+      "reassessment_heading": "Reassess {{name}}'s numeracy level",
+      "reassessment_delta_up": "Up {{n}} grade(s) since baseline — great progress!",
+      "reassessment_delta_same": "Same level as baseline — keep practising.",
       "grade_select_heading": "What class is {{name}} in?",
       "grade_select_sub": "Choose the class {{name}} currently attends at school.",
       "grade_n": "Class {{grade}}",
@@ -166,6 +220,46 @@
         "closed_n": "{{n}} grade gap closed!"
       }
     },
+    "parent_view": {
+      "back": "Back",
+      "heading": "{{name}}'s Learning",
+      "level_label": "Current level",
+      "enrolled_label": "Class attending",
+      "gap_label": "Gap to close",
+      "mastered_label": "Topics mastered",
+      "grade_n": "Grade {{grade}}",
+      "not_assessed": "Not assessed",
+      "at_grade": "At grade level! 🎉",
+      "gap_n": "{{n}} grade(s)",
+      "mastered_count": "{{count}} of {{total}}",
+      "keep_going": "Keep going — {{n}} more topic(s) to reach grade level!",
+      "at_grade_msg": "Reached grade level — amazing achievement!",
+      "trend_heading": "Progress since start",
+      "trend_start": "Started",
+      "trend_now": "Now",
+      "gap_closed_n": "{{n}} grade gap closed!",
+      "tips_heading": "How to help at home",
+      "tips": {
+        "g0_a": "Count everyday objects together — spoons, steps, fruits.",
+        "g0_b": "Point to numbers on signs, buses, or packaging and name them.",
+        "g0_c": "Play counting games: who can count the highest?",
+        "g1_a": "Practise counting to 99 together — count backwards too.",
+        "g1_b": "Use small objects (stones, seeds) to add and subtract.",
+        "g1_c": "Ask: 'You have 8 and eat 3 — how many left?' in daily life.",
+        "g2_a": "Practise the 2, 3, and 5 times tables with songs or clapping.",
+        "g2_b": "Play a game: say a number up to 999, ask your child to write it.",
+        "g2_c": "Count money together and practice giving change.",
+        "g3_a": "Test times tables at mealtimes — a few questions every day adds up.",
+        "g3_b": "Share food equally to explore division: 'We have 12 laddoos for 4 of us — how many each?'",
+        "g3_c": "Cut a roti or paper in half and quarters to explore fractions.",
+        "g4_a": "Use real food to show fractions: cut an apple into halves and quarters.",
+        "g4_b": "Ask: 'Which is more — half of 20 rupees or a quarter of 40 rupees?'",
+        "g4_c": "Spot fractions in daily life: a half-full glass, three-quarter full tank.",
+        "g5_a": "Read prices in shops together — point out the decimal point.",
+        "g5_b": "Ask two-step questions: 'We need 5 packets of 12 — then we use 15. How many left?'",
+        "g5_c": "Encourage your child to explain their math homework to you — teaching helps learning."
+      }
+    },
     "parent_briefing": {
       "heading": "A note for the family",
       "body_gap": "{{name}} is currently working at Grade {{demonstrated}} level and is enrolled in Grade {{enrolled}}. There are {{gap}} grade(s) to close — and that is completely normal.",
@@ -192,7 +286,8 @@
       "start_btn": "Start",
       "continue_btn": "Continue",
       "all_done": "Amazing! You have mastered everything!",
-      "grade_header": "Grade {{grade}}"
+      "grade_header": "Grade {{grade}}",
+      "parent_view_btn": "For parents →"
     },
     "loop": {
       "loading": "Loading…",

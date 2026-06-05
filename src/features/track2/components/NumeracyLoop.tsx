@@ -199,6 +199,11 @@ export default function NumeracyLoop({ topicId, userId, enrolledGrade, demonstra
       await supabase.from('numeracy_checktest_results').insert({
         user_id: userId, topic_id: topicId, passed, score,
       })
+      if (passed) {
+        await supabase.from('numeracy_events').insert({
+          user_id: userId, topic_id: topicId, event_type: 'topic_complete',
+        })
+      }
     } catch { /* offline */ }
   }
 
