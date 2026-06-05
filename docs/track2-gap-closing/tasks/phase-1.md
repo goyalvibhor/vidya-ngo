@@ -13,7 +13,7 @@ Tasks below produce SQL seed files in `supabase/seed/` following the template in
 - [x] Author content for **ranks 1–3** (Grade 1: Number recognition, Counting to 99, Place value tens/ones) — seed file `005_track2_grade1_number_sense.sql`.
 - [x] Author content for **ranks 5–7** (Grade 1: Subtraction without borrowing; Grade 2: Addition with carrying, Subtraction with borrowing) — seed file `006_track2_subtraction_and_carrying.sql`.
   - Rank 5 was missing from Phase 0; added here alongside Grade 2 operations.
-- [ ] Author content for **rank 8** (Grade 2: Place value hundreds/thousands) — seed file `007_track2_grade2_place_value.sql`.
+- [x] Author content for **rank 8** (Grade 2: Place value hundreds/thousands) — seed file `007_track2_grade2_place_value.sql`.
 - [ ] Author content for **ranks 9–12** (Grade 3: Multiplication tables, 2-digit × 1-digit, Division, Fractions intro) — seed file `008_track2_grade3_operations.sql`.
 - [ ] Commission or record real audio for all Grade 1–3 topics in Hindi (the primary pilot language).  Update `audio_url` fields; replace placeholder paths with real Supabase Storage URLs.
 
