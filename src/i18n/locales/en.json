@@ -155,7 +155,15 @@
     "audio_hint": "Upload an MP3 ≤ 2 MB. Replaces existing audio URL.",
     "audio_too_large": "Audio file must be 2 MB or smaller.",
     "save_item": "Save item",
-    "saving": "Saving…"
+    "saving": "Saving…",
+    "usage_heading": "Usage Dashboard",
+    "refresh": "Refresh",
+    "total_completions_this_week": "topics completed this week (all sites)",
+    "no_data": "No data yet — children need to complete topics for stats to appear.",
+    "children_placed": "children placed",
+    "avg_baseline_gap": "Avg baseline gap",
+    "avg_current_gap": "Avg current gap",
+    "completions_this_week": "Completions (7 days)"
   },
   "auth": {
     "heading": "Volunteer sign in",

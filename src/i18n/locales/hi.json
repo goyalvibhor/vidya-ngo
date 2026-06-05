@@ -155,7 +155,15 @@
     "audio_hint": "2 MB या उससे कम का MP3 अपलोड करें।",
     "audio_too_large": "ऑडियो फ़ाइल 2 MB या उससे कम होनी चाहिए।",
     "save_item": "प्रश्न सहेजें",
-    "saving": "सहेजा जा रहा है…"
+    "saving": "सहेजा जा रहा है…",
+    "usage_heading": "उपयोग डैशबोर्ड",
+    "refresh": "रीफ्रेश",
+    "total_completions_this_week": "विषय इस सप्ताह पूरे हुए (सभी केंद्र)",
+    "no_data": "अभी कोई डेटा नहीं है।",
+    "children_placed": "बच्चे रखे गए",
+    "avg_baseline_gap": "औसत शुरुआती अंतर",
+    "avg_current_gap": "औसत वर्तमान अंतर",
+    "completions_this_week": "पूर्णताएं (7 दिन)"
   },
   "auth": {
     "heading": "स्वयंसेवक साइन इन",

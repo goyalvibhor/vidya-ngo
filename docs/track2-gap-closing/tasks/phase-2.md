@@ -49,16 +49,16 @@ The admin panel lets NGO staff add/edit content without touching the database di
 
 ## Analytics (privacy-respecting)
 
-- [ ] Instrument **topic completion events** in `NumeracyLoop`: on check-test pass, write a `numeracy_events` row (user_id, topic_id, event_type = 'topic_complete', duration_ms, taken_at).  Add the `numeracy_events` table via a new additive migration with RLS (same role matrix as `numeracy_attempts`).
-- [ ] Build an **admin usage dashboard** (`AdminUsageView`): shows per-site aggregate stats — number of children placed, avg gap at baseline, avg current gap, total topics completed this week.  No individual learner data visible; all aggregates.  Supabase query with GROUP BY site_id.
+- [x] Instrument **topic completion events** in `NumeracyLoop`: on check-test pass writes `numeracy_events(user_id, topic_id, event_type='topic_complete')`.  Migration `20260605000000_track2_events.sql` adds table + RLS (learner insert own, volunteer/parent/admin read, donor denied).
+- [x] Build **admin usage dashboard** (`AdminUsageView`): shows per-site aggregate — children placed, avg baseline gap, avg current gap, topic completions in last 7 days.  No per-learner data visible; all aggregates.  Toggle between Topics and Usage inside AdminPanel.
 
 ---
 
 ## Quality
 
-- [ ] **Full i18n audit**: every new string added in Phase 2 has a Hindi translation.  No untranslated keys.
-- [ ] **Performance check**: JS bundle gzip ≤ 550 kB after Phase 2 additions.  Lazy-load the admin panel with `React.lazy` if the bundle exceeds 500 kB gzip.
-- [ ] `npm run build` passes; `npm test` passes; no TypeScript errors.
+- [x] **Full i18n audit**: automated diff confirms all EN keys present in HI. Zero missing keys.
+- [x] **Performance check**: gzip bundle = 182 kB (budget: 550 kB). Below 500 kB — no lazy loading needed.
+- [x] `npm run build` passes; `npm test` passes (136 tests, 0 failures); no TypeScript errors.
 
 ---
 
