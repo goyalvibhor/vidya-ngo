@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { supabase } from '../../lib/supabaseClient'
 import type { ChildProfile } from '../../lib/db'
+import { demonstratedLevelGrade } from '../../lib/numeracyChecker'
 import NumeracyLoop from './components/NumeracyLoop'
 import EntryPlacement from './components/EntryPlacement'
 import TopicSelect from './components/TopicSelect'
@@ -143,6 +144,8 @@ export default function NumeracyTrack({ child }: Props) {
       <NumeracyLoop
         topicId={currentTopicId}
         userId={userId!}
+        enrolledGrade={enrolledGrade}
+        demonstratedGrade={demonstratedLevelGrade(passedIds, allTopics)}
         onTopicComplete={handleTopicComplete}
       />
     )

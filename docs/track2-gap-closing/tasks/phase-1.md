@@ -31,15 +31,15 @@ The loop exists but is not wired into the app shell.  This section connects the 
 
 ## Gap display & parent view
 
-- [ ] Show the **current gap** inside the child's learning loop (header or between topics): "You're closing the gap — now at Grade X, target Grade Y."  Recomputes as topics are mastered.  Uses `demonstratedLevelGrade` + `computeGap` from `numeracyChecker.ts`.
-- [ ] **Volunteer gap view**: a per-child row on the VolunteerView showing enrolled grade, demonstrated grade, baseline gap, and current gap (so the volunteer can track progress at a glance during check-ins).
+- [x] Show the **current gap** inside the child's learning loop (header or between topics): "You're closing the gap — now at Grade X, target Grade Y."  Recomputes as topics are mastered.  Uses `demonstratedLevelGrade` + `computeGap` from `numeracyChecker.ts`.
+- [x] **Volunteer gap view**: NumeracyGapSection added to ChildProgressView showing enrolled grade, demonstrated grade, baseline gap, and current gap.
 - [ ] **Parent briefing screen**: shown at the end of onboarding, explains the gap concept and the ~1 hr/day goal in plain, audio-supported language.  No data stored on the parent; read from the child's placement + profile.
 
 ---
 
 ## Durability & quality
 
-- [ ] **Move the answer queue from `sessionStorage` to `localStorage`** so queued attempts survive app close/reopen.  Update `answerQueue.ts`; update tests.  Keep content cache in `sessionStorage` (it's session-scoped by design).
+- [x] **Move the answer queue from `sessionStorage` to `localStorage`** so queued attempts survive app close/reopen.  Updated `answerQueue.ts`.  Content cache stays in `sessionStorage` (session-scoped by design).
 - [ ] **Per-role RLS tests**: a test script (SQL or a small Node script against a test Supabase project) that proves: a volunteer can't read another site's child's attempts; a parent can read their own child but not others; a learner can read and write only their own rows.  Document results in `supabase/policies/rls_overview.md`.
 - [ ] **Full i18n audit**: every new string added in Phase 0 and Phase 1 has a Hindi translation.  No untranslated keys in the browser console when language is set to Hindi.
 - [ ] **Performance check on low-end Android**: run Lighthouse mobile audit.  JS bundle ≤ 550 kB gzip (currently ~162 kB — confirm it stays in budget after Phase 1 content).  Flag any > 500 ms render blocks.

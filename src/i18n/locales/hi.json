@@ -95,6 +95,17 @@
       "tap_to_hear_headline": "प्रगति सुनने के लिए छुएं",
       "view_progress_for": "{{name}} की प्रगति देखें"
     },
+    "numeracy_gap": {
+      "heading": "गणित का अंतर",
+      "enrolled_label": "कक्षा",
+      "current_label": "गणित स्तर",
+      "baseline_gap_label": "शुरुआती अंतर",
+      "current_gap_label": "वर्तमान अंतर",
+      "grade_n": "कक्षा {{grade}}",
+      "gap_n": "{{n}} कक्षा",
+      "not_placed": "जाँच नहीं हुई",
+      "closed_n": "{{n}} बंद"
+    },
     "activities": {
       "beginner": "आवाज़ें सुनें और दोहराएं। आसपास की चीज़ों पर अक्षर खोजें।",
       "letter": "अक्षर कार्ड ज़ोर से पढ़ें। अक्षरों को चित्रों से मिलाएं।",
@@ -197,7 +208,8 @@
       "retry_checktest": "जाँच फिर से दें",
       "next_topic": "अगला विषय शुरू करें",
       "topic_complete": "विषय पूरा!",
-      "gap_closed": "अब आप कक्षा {{grade}} के स्तर पर काम कर रहे हैं।"
+      "gap_closed": "अब आप कक्षा {{grade}} के स्तर पर काम कर रहे हैं।",
+      "gap_progress": "कक्षा {{demonstrated}} → लक्ष्य: कक्षा {{enrolled}}"
     }
   }
 }

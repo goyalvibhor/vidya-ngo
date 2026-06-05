@@ -95,6 +95,17 @@
       "tap_to_hear_headline": "Tap to hear progress",
       "view_progress_for": "View progress for {{name}}"
     },
+    "numeracy_gap": {
+      "heading": "Numeracy gap",
+      "enrolled_label": "Class attending",
+      "current_label": "Numeracy level",
+      "baseline_gap_label": "Baseline gap",
+      "current_gap_label": "Current gap",
+      "grade_n": "Grade {{grade}}",
+      "gap_n": "{{n}} grade(s)",
+      "not_placed": "Not assessed",
+      "closed_n": "{{n}} closed"
+    },
     "activities": {
       "beginner": "Listen to sounds. Point to letters in the environment.",
       "letter": "Read letter cards aloud. Match letters to pictures.",
@@ -197,7 +208,8 @@
       "retry_checktest": "Try the check again",
       "next_topic": "Start next topic",
       "topic_complete": "Topic complete!",
-      "gap_closed": "You are now working at Grade {{grade}} level."
+      "gap_closed": "You are now working at Grade {{grade}} level.",
+      "gap_progress": "Grade {{demonstrated}} → Target: Grade {{enrolled}}"
     }
   }
 }
