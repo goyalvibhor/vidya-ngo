@@ -166,6 +166,46 @@
         "closed_n": "{{n}} grade gap closed!"
       }
     },
+    "parent_view": {
+      "back": "Back",
+      "heading": "{{name}}'s Learning",
+      "level_label": "Current level",
+      "enrolled_label": "Class attending",
+      "gap_label": "Gap to close",
+      "mastered_label": "Topics mastered",
+      "grade_n": "Grade {{grade}}",
+      "not_assessed": "Not assessed",
+      "at_grade": "At grade level! 🎉",
+      "gap_n": "{{n}} grade(s)",
+      "mastered_count": "{{count}} of {{total}}",
+      "keep_going": "Keep going — {{n}} more topic(s) to reach grade level!",
+      "at_grade_msg": "Reached grade level — amazing achievement!",
+      "trend_heading": "Progress since start",
+      "trend_start": "Started",
+      "trend_now": "Now",
+      "gap_closed_n": "{{n}} grade gap closed!",
+      "tips_heading": "How to help at home",
+      "tips": {
+        "g0_a": "Count everyday objects together — spoons, steps, fruits.",
+        "g0_b": "Point to numbers on signs, buses, or packaging and name them.",
+        "g0_c": "Play counting games: who can count the highest?",
+        "g1_a": "Practise counting to 99 together — count backwards too.",
+        "g1_b": "Use small objects (stones, seeds) to add and subtract.",
+        "g1_c": "Ask: 'You have 8 and eat 3 — how many left?' in daily life.",
+        "g2_a": "Practise the 2, 3, and 5 times tables with songs or clapping.",
+        "g2_b": "Play a game: say a number up to 999, ask your child to write it.",
+        "g2_c": "Count money together and practice giving change.",
+        "g3_a": "Test times tables at mealtimes — a few questions every day adds up.",
+        "g3_b": "Share food equally to explore division: 'We have 12 laddoos for 4 of us — how many each?'",
+        "g3_c": "Cut a roti or paper in half and quarters to explore fractions.",
+        "g4_a": "Use real food to show fractions: cut an apple into halves and quarters.",
+        "g4_b": "Ask: 'Which is more — half of 20 rupees or a quarter of 40 rupees?'",
+        "g4_c": "Spot fractions in daily life: a half-full glass, three-quarter full tank.",
+        "g5_a": "Read prices in shops together — point out the decimal point.",
+        "g5_b": "Ask two-step questions: 'We need 5 packets of 12 — then we use 15. How many left?'",
+        "g5_c": "Encourage your child to explain their math homework to you — teaching helps learning."
+      }
+    },
     "parent_briefing": {
       "heading": "A note for the family",
       "body_gap": "{{name}} is currently working at Grade {{demonstrated}} level and is enrolled in Grade {{enrolled}}. There are {{gap}} grade(s) to close — and that is completely normal.",
@@ -192,7 +232,8 @@
       "start_btn": "Start",
       "continue_btn": "Continue",
       "all_done": "Amazing! You have mastered everything!",
-      "grade_header": "Grade {{grade}}"
+      "grade_header": "Grade {{grade}}",
+      "parent_view_btn": "For parents →"
     },
     "loop": {
       "loading": "Loading…",

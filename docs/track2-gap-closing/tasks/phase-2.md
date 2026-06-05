@@ -21,10 +21,10 @@ Follows the same seed template as `004_track2_addition_no_carry.sql`.  For each 
 
 The parent view is the primary goal of Phase 2 for engagement.  It must be accessible without signing in as a volunteer, readable on a shared phone in a few seconds, and audio-supported throughout.
 
-- [ ] Build a **parent home screen** (`ParentView`) for a child: shows demonstrated grade, enrolled grade, current gap, number of topics mastered, and a "keep going — {{n}} topics to grade level" message.  Read-only; no data written.  Fetches directly from Supabase using `server_user_id`.
-- [ ] Add a **"how to help at home"** section inside the parent view: 3–4 plain-language tips appropriate to the child's current demonstrated level (e.g. count objects, practise tables together).  Tips keyed by grade range, localised EN + HI, audio-supported.
-- [ ] Add a **progress trend card**: shows baseline gap (at entry placement) vs current gap as a simple before/after display.  Encouraging framing.  No charts — text + icon only.
-- [ ] Add a parent entry point to `App.tsx`: a fourth tab or a "For parents" button on the Numeracy tab that switches to `ParentView` for the active child.
+- [x] Build a **parent home screen** (`ParentView`) for a child: shows demonstrated grade, enrolled grade, current gap, number of topics mastered, and a "keep going — {{n}} topics to grade level" message.  Read-only; no data written.  Fetches directly from Supabase using `server_user_id`.
+- [x] Add a **"how to help at home"** section inside the parent view: 3 tips per grade band (grades 0–5), localised EN + HI, each tip has an AudioButton.
+- [x] Add a **progress trend card**: shows baseline gap vs current gap as a before/after display with gap-closed delta in green.
+- [x] Add a parent entry point: "For parents →" button on the TopicSelect screen; switches NumeracyTrack to 'parent' view.
 
 ---
 
