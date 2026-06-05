@@ -60,11 +60,15 @@ type Phase =
 interface Props {
   topicId: string
   userId: string
+  /** Grade the child is enrolled in (school class). Used for gap display. */
+  enrolledGrade?: number
+  /** Highest grade the child has demonstrated mastery of so far. */
+  demonstratedGrade?: number
   /** Called when the topic check-test is passed.  Parent handles routing to next topic. */
   onTopicComplete?: () => void
 }
 
-export default function NumeracyLoop({ topicId, userId, onTopicComplete }: Props) {
+export default function NumeracyLoop({ topicId, userId, enrolledGrade, demonstratedGrade, onTopicComplete }: Props) {
   const { t } = useTranslation()
   const { data, loading, error } = useTopicContent(topicId)
 
@@ -576,6 +580,16 @@ export default function NumeracyLoop({ topicId, userId, onTopicComplete }: Props
               style={{ width: `${progressPct}%` }}
             />
           </div>
+
+          {/* Gap progress pill */}
+          {enrolledGrade !== undefined && demonstratedGrade !== undefined && (
+            <p className="text-xs text-primary/50 px-1">
+              {t('track2.loop.gap_progress', {
+                demonstrated: demonstratedGrade > 0 ? demonstratedGrade : 1,
+                enrolled: enrolledGrade,
+              })}
+            </p>
+          )}
 
           {/* Concept name */}
           {currentConcept && phase !== 'checktest' && (

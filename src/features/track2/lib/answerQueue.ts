@@ -1,8 +1,8 @@
 /**
  * answerQueue.ts — Track 2 graceful-on-blip layer, part 2 of 2.
  *
- * Accumulates the child's answers in sessionStorage so a mid-session
- * connection blip never loses work or blocks the UI.
+ * Accumulates the child's answers in localStorage so answers survive both
+ * mid-session connection blips and full app close/reopen.
  *
  * Write path:  child answers → enqueueAttempt() adds to local queue
  *                            → UI updates immediately
@@ -76,7 +76,7 @@ type FullStorage = ReadableStorage & WritableStorage & DeletableStorage
 
 function safeStorage(): FullStorage | null {
   try {
-    return typeof sessionStorage !== 'undefined' ? sessionStorage : null
+    return typeof localStorage !== 'undefined' ? localStorage : null
   } catch {
     return null
   }
@@ -95,7 +95,7 @@ function writeQueue(queue: QueuedAttempt[], storage: WritableStorage): void {
   try {
     storage.setItem(QUEUE_KEY, JSON.stringify(queue))
   } catch {
-    // sessionStorage quota exceeded — best-effort; items already in memory
+    // localStorage quota exceeded — best-effort; items already in memory
   }
 }
 

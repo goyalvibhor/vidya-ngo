@@ -4,6 +4,7 @@
   "nav": {
     "label": "Main navigation",
     "learn": "Learn",
+    "numeracy": "Numeracy",
     "assess": "Assess",
     "sessions": "Attendance",
     "lang_switch": "Switch language"
@@ -94,6 +95,17 @@
       "tap_to_hear_headline": "Tap to hear progress",
       "view_progress_for": "View progress for {{name}}"
     },
+    "numeracy_gap": {
+      "heading": "Numeracy gap",
+      "enrolled_label": "Class attending",
+      "current_label": "Numeracy level",
+      "baseline_gap_label": "Baseline gap",
+      "current_gap_label": "Current gap",
+      "grade_n": "Grade {{grade}}",
+      "gap_n": "{{n}} grade(s)",
+      "not_placed": "Not assessed",
+      "closed_n": "{{n}} closed"
+    },
     "activities": {
       "beginner": "Listen to sounds. Point to letters in the environment.",
       "letter": "Read letter cards aloud. Match letters to pictures.",
@@ -154,6 +166,34 @@
         "closed_n": "{{n}} grade gap closed!"
       }
     },
+    "parent_briefing": {
+      "heading": "A note for the family",
+      "body_gap": "{{name}} is currently working at Grade {{demonstrated}} level and is enrolled in Grade {{enrolled}}. There are {{gap}} grade(s) to close — and that is completely normal.",
+      "body_at_grade": "{{name}} is already working at Grade {{grade}} level. Fantastic!",
+      "daily_goal": "Practising for 30–60 minutes each day will help close the gap quickly. Even 30 minutes makes a real difference.",
+      "instruction": "Hand the phone to {{name}} whenever they have quiet time. The app will show them exactly what to do.",
+      "checkin": "The volunteer will check in regularly to show you how {{name}} is progressing.",
+      "done_btn": "Got it — let's start!"
+    },
+    "no_sync": {
+      "heading": "Profile not synced yet",
+      "body": "Ask your volunteer to sync this profile and then try again."
+    },
+    "topic_select": {
+      "heading": "Your Learning Journey",
+      "level_label": "Your level",
+      "grade_n": "Grade {{grade}}",
+      "enrolled_label": "Class attending",
+      "gap_n_grades": "{{n}} grade(s) to close",
+      "at_grade": "At grade level!",
+      "mastered": "Mastered ✓",
+      "current": "Learning now",
+      "locked": "Locked",
+      "start_btn": "Start",
+      "continue_btn": "Continue",
+      "all_done": "Amazing! You have mastered everything!",
+      "grade_header": "Grade {{grade}}"
+    },
     "loop": {
       "loading": "Loading…",
       "error": "Something went wrong. Please try again.",
@@ -177,7 +217,8 @@
       "retry_checktest": "Try the check again",
       "next_topic": "Start next topic",
       "topic_complete": "Topic complete!",
-      "gap_closed": "You are now working at Grade {{grade}} level."
+      "gap_closed": "You are now working at Grade {{grade}} level.",
+      "gap_progress": "Grade {{demonstrated}} → Target: Grade {{enrolled}}"
     }
   }
 }

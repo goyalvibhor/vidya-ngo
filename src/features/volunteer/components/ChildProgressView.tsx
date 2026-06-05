@@ -4,6 +4,7 @@ import { db, type ProgressRow } from '../../../lib/db'
 import type { AssessmentRow, Level } from '../../../lib/progressView'
 import { useSpeech } from '../../learner/hooks/useSpeech'
 import { computeMovement, getWeeklyLessonCount, buildHeadlineKey, type LevelMovement } from '../../../lib/progressView'
+import NumeracyGapSection from './NumeracyGapSection'
 
 // Level IDs for the Reading ladder (ordered by rank)
 const READING_LADDER_LEVEL_IDS = [
@@ -45,6 +46,7 @@ export default function ChildProgressView({ childId, childName, onBack, readOnly
   const { speak } = useSpeech()
   const [data, setData] = useState<ProgressData | null>(null)
   const [loading, setLoading] = useState(true)
+  const [serverUserId, setServerUserId] = useState<string | null>(null)
 
   useEffect(() => {
     load()
@@ -54,12 +56,14 @@ export default function ChildProgressView({ childId, childName, onBack, readOnly
     setLoading(true)
 
     // All data from Dexie — fully offline
-    const [allLevels, rawAssessments, progressRows, enrollments] = await Promise.all([
+    const [profile, allLevels, rawAssessments, progressRows, enrollments] = await Promise.all([
+      db.child_profiles.get(childId),
       db.levels.toArray(),
       db.assessments.where('child_id').equals(childId).toArray(),
       db.progress.where('child_id').equals(childId).toArray() as Promise<ProgressRow[]>,
       db.enrollments.where('child_id').equals(childId).toArray(),
     ])
+    setServerUserId(profile?.server_user_id ?? null)
 
     const levelById = new Map(allLevels.map(l => [l.id, l]))
 
@@ -202,6 +206,9 @@ export default function ChildProgressView({ childId, childName, onBack, readOnly
           {t('volunteer.progress.lessons_this_week', { count: weeklyCount })}
         </span>
       </div>
+
+      {/* Numeracy gap (online-only; hidden when offline or not placed) */}
+      <NumeracyGapSection serverUserId={serverUserId} />
     </div>
   )
 }
