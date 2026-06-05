@@ -95,6 +95,7 @@
       "tap_to_hear_headline": "प्रगति सुनने के लिए छुएं",
       "view_progress_for": "{{name}} की प्रगति देखें"
     },
+    "reassess_btn": "{{name}} का दोबारा मूल्यांकन करें",
     "numeracy_gap": {
       "heading": "गणित का अंतर",
       "enrolled_label": "कक्षा",
@@ -104,7 +105,10 @@
       "grade_n": "कक्षा {{grade}}",
       "gap_n": "{{n}} कक्षा",
       "not_placed": "जाँच नहीं हुई",
-      "closed_n": "{{n}} बंद"
+      "closed_n": "{{n}} बंद",
+      "timeline_heading": "जाँच का इतिहास",
+      "placement_baseline": "शुरुआती",
+      "placement_reassessment": "दोबारा जाँच"
     },
     "activities": {
       "beginner": "आवाज़ें सुनें और दोहराएं। आसपास की चीज़ों पर अक्षर खोजें।",
@@ -134,6 +138,9 @@
   },
   "track2": {
     "placement": {
+      "reassessment_heading": "{{name}} का दोबारा मूल्यांकन करें",
+      "reassessment_delta_up": "शुरुआत से {{n}} कक्षा आगे — शानदार प्रगति!",
+      "reassessment_delta_same": "शुरुआती स्तर जैसा ही — अभ्यास जारी रखें।",
       "grade_select_heading": "{{name}} किस कक्षा में है?",
       "grade_select_sub": "वह कक्षा चुनें जिसमें {{name}} अभी पढ़ता/पढ़ती है।",
       "grade_n": "कक्षा {{grade}}",

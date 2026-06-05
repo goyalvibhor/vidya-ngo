@@ -30,8 +30,8 @@ The parent view is the primary goal of Phase 2 for engagement.  It must be acces
 
 ## Reassessment flow
 
-- [ ] Build a **volunteer-triggered reassessment**: reuses `EntryPlacement` with `kind = 'reassessment'` instead of `'entry'`.  Writes a new `numeracy_placements` row.  Shows delta vs baseline ("up {{n}} grade(s)" or "same level").  Add a "Reassess" button to `ChildProgressView` (volunteer detail view).
-- [ ] Add **gap-closure trend** to `NumeracyGapSection` (volunteer view): shows the timeline of placements (entry + any reassessments) as a compact list — date, demonstrated level, gap at that point.  Uses `numeracy_placements` ordered by `taken_at`.
+- [x] Build a **volunteer-triggered reassessment**: `EntryPlacement` gains a `kind` prop (`'baseline'`|`'reassessment'`); writes correct kind to DB. "Reassess" button added to `ChildProgressView`; reassessment flow shows inside the same view with a cancel button.
+- [x] Add **gap-closure trend** to `NumeracyGapSection`: compact timeline list of all placements (date, kind, grade, gap-at-that-time) ordered by `taken_at`.
 
 ---
 

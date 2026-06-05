@@ -52,13 +52,17 @@ type Phase =
 interface Props {
   userId: string
   childName: string
+  /** 'baseline' = first-time placement; 'reassessment' = periodic re-check */
+  kind?: 'baseline' | 'reassessment'
   /** Called when placement + profile are saved; parent navigates to the loop */
   onComplete: (enrolledGrade: number, demonstratedTopicId: string) => void
+  /** For reassessment: optional callback when the volunteer cancels */
+  onCancel?: () => void
 }
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
-export default function EntryPlacement({ userId, childName, onComplete }: Props) {
+export default function EntryPlacement({ userId, childName, kind = 'baseline', onComplete, onCancel }: Props) {
   const { t } = useTranslation()
   const { questions, fallbackTopicId, fallbackGrade, loading, error: contentError } =
     usePlacementContent()
@@ -155,7 +159,7 @@ export default function EntryPlacement({ userId, childName, onComplete }: Props)
         .insert({
           user_id:   userId,
           topic_id:  demonstratedTopicId,
-          kind:      'baseline',
+          kind,
           taken_at:  new Date().toISOString().split('T')[0],
           client_ts: Date.now(),
         })
@@ -175,8 +179,15 @@ export default function EntryPlacement({ userId, childName, onComplete }: Props)
   if (phase === 'grade_select') {
     return (
       <div className="flex flex-col gap-6">
+        {onCancel && (
+          <button className="text-sm text-accent underline self-start min-h-touch px-1" onClick={onCancel}>
+            ← {t('track2.placement.back')}
+          </button>
+        )}
         <h2 className="text-xl font-strong text-primary">
-          {t('track2.placement.grade_select_heading')}
+          {kind === 'reassessment'
+            ? t('track2.placement.reassessment_heading', { name: childName })
+            : t('track2.placement.grade_select_heading')}
         </h2>
         <p className="text-primary/60 text-sm">
           {t('track2.placement.grade_select_sub', { name: childName })}

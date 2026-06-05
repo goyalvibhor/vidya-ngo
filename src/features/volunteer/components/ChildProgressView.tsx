@@ -5,6 +5,7 @@ import type { AssessmentRow, Level } from '../../../lib/progressView'
 import { useSpeech } from '../../learner/hooks/useSpeech'
 import { computeMovement, getWeeklyLessonCount, buildHeadlineKey, type LevelMovement } from '../../../lib/progressView'
 import NumeracyGapSection from './NumeracyGapSection'
+import EntryPlacement from '../../track2/components/EntryPlacement'
 
 // Level IDs for the Reading ladder (ordered by rank)
 const READING_LADDER_LEVEL_IDS = [
@@ -47,6 +48,8 @@ export default function ChildProgressView({ childId, childName, onBack, readOnly
   const [data, setData] = useState<ProgressData | null>(null)
   const [loading, setLoading] = useState(true)
   const [serverUserId, setServerUserId] = useState<string | null>(null)
+  const [reassessing, setReassessing] = useState(false)
+  const [reassessmentDelta, setReassessmentDelta] = useState<number | null>(null)
 
   useEffect(() => {
     load()
@@ -97,6 +100,21 @@ export default function ChildProgressView({ childId, childName, onBack, readOnly
 
     setData({ assessments, currentLevel, previousLevel, movement, weeklyCount, levelById, ladderLevels })
     setLoading(false)
+  }
+
+  if (reassessing && serverUserId) {
+    return (
+      <EntryPlacement
+        userId={serverUserId}
+        childName={childName}
+        kind="reassessment"
+        onCancel={() => setReassessing(false)}
+        onComplete={(_grade, _topicId) => {
+          setReassessing(false)
+          setReassessmentDelta(null) // NumeracyGapSection will re-fetch
+        }}
+      />
+    )
   }
 
   if (loading) {
@@ -208,7 +226,17 @@ export default function ChildProgressView({ childId, childName, onBack, readOnly
       </div>
 
       {/* Numeracy gap (online-only; hidden when offline or not placed) */}
-      <NumeracyGapSection serverUserId={serverUserId} />
+      <NumeracyGapSection serverUserId={serverUserId} key={reassessmentDelta} />
+
+      {/* Reassess button (only shown when child has a server profile) */}
+      {serverUserId && (
+        <button
+          className="min-h-touch w-full border-2 border-accent text-accent font-strong rounded-xl px-6 py-3 active:scale-95 transition-transform text-sm"
+          onClick={() => setReassessing(true)}
+        >
+          {t('volunteer.reassess_btn', { name: childName })}
+        </button>
+      )}
     </div>
   )
 }

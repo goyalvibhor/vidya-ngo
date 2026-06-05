@@ -95,6 +95,7 @@
       "tap_to_hear_headline": "Tap to hear progress",
       "view_progress_for": "View progress for {{name}}"
     },
+    "reassess_btn": "Reassess {{name}}'s numeracy level",
     "numeracy_gap": {
       "heading": "Numeracy gap",
       "enrolled_label": "Class attending",
@@ -104,7 +105,10 @@
       "grade_n": "Grade {{grade}}",
       "gap_n": "{{n}} grade(s)",
       "not_placed": "Not assessed",
-      "closed_n": "{{n}} closed"
+      "closed_n": "{{n}} closed",
+      "timeline_heading": "Placement history",
+      "placement_baseline": "Baseline",
+      "placement_reassessment": "Reassessment"
     },
     "activities": {
       "beginner": "Listen to sounds. Point to letters in the environment.",
@@ -134,6 +138,9 @@
   },
   "track2": {
     "placement": {
+      "reassessment_heading": "Reassess {{name}}'s numeracy level",
+      "reassessment_delta_up": "Up {{n}} grade(s) since baseline — great progress!",
+      "reassessment_delta_same": "Same level as baseline — keep practising.",
       "grade_select_heading": "What class is {{name}} in?",
       "grade_select_sub": "Choose the class {{name}} currently attends at school.",
       "grade_n": "Class {{grade}}",
