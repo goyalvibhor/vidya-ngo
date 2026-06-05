@@ -6,6 +6,7 @@ import { demonstratedLevelGrade } from '../../lib/numeracyChecker'
 import NumeracyLoop from './components/NumeracyLoop'
 import EntryPlacement from './components/EntryPlacement'
 import TopicSelect from './components/TopicSelect'
+import ParentBriefing from './components/ParentBriefing'
 
 interface Topic {
   id: string
@@ -14,7 +15,7 @@ interface Topic {
   grade_equivalent: number
 }
 
-type View = 'loading' | 'no_server_id' | 'placement' | 'topic_select' | 'loop' | 'all_done'
+type View = 'loading' | 'no_server_id' | 'placement' | 'briefing' | 'topic_select' | 'loop' | 'all_done'
 
 interface Props {
   child: ChildProfile
@@ -24,6 +25,7 @@ export default function NumeracyTrack({ child }: Props) {
   const { t } = useTranslation()
   const [view, setView]                   = useState<View>('loading')
   const [enrolledGrade, setEnrolledGrade] = useState(1)
+  const [briefingDemoGrade, setBriefingDemoGrade] = useState(0)
   const [allTopics, setAllTopics]         = useState<Topic[]>([])
   const [passedIds, setPassedIds]         = useState<string[]>([])
   const [currentTopicId, setCurrentTopicId] = useState<string | null>(null)
@@ -75,9 +77,13 @@ export default function NumeracyTrack({ child }: Props) {
     }
   }
 
-  function handlePlacementComplete(grade: number, _demonstratedTopicId: string) {
+  function handlePlacementComplete(grade: number, demonstratedTopicId: string) {
     setEnrolledGrade(grade)
-    void loadData()
+    // Compute demo grade for the briefing from the already-loaded topics (may be empty
+    // on first run; load them first then show the briefing).
+    const demoTopic = allTopics.find(t => t.id === demonstratedTopicId)
+    setBriefingDemoGrade(demoTopic?.grade_equivalent ?? 0)
+    setView('briefing')
   }
 
   function handleTopicComplete() {
@@ -112,6 +118,17 @@ export default function NumeracyTrack({ child }: Props) {
         userId={userId!}
         childName={child.name}
         onComplete={handlePlacementComplete}
+      />
+    )
+  }
+
+  if (view === 'briefing') {
+    return (
+      <ParentBriefing
+        childName={child.name}
+        enrolledGrade={enrolledGrade}
+        demonstratedGrade={briefingDemoGrade}
+        onDone={() => void loadData()}
       />
     )
   }

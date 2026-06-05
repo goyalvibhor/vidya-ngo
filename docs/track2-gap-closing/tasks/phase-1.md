@@ -33,7 +33,7 @@ The loop exists but is not wired into the app shell.  This section connects the 
 
 - [x] Show the **current gap** inside the child's learning loop (header or between topics): "You're closing the gap — now at Grade X, target Grade Y."  Recomputes as topics are mastered.  Uses `demonstratedLevelGrade` + `computeGap` from `numeracyChecker.ts`.
 - [x] **Volunteer gap view**: NumeracyGapSection added to ChildProgressView showing enrolled grade, demonstrated grade, baseline gap, and current gap.
-- [ ] **Parent briefing screen**: shown at the end of onboarding, explains the gap concept and the ~1 hr/day goal in plain, audio-supported language.  No data stored on the parent; read from the child's placement + profile.
+- [x] **Parent briefing screen**: ParentBriefing.tsx shown after placement onComplete, before loading the topic-select.  Explains gap, ~30–60 min/day goal, and how to use the app.  Audio-supported (AudioButton), EN + HI.
 
 ---
 
