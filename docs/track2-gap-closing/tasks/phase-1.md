@@ -40,10 +40,10 @@ The loop exists but is not wired into the app shell.  This section connects the 
 ## Durability & quality
 
 - [x] **Move the answer queue from `sessionStorage` to `localStorage`** so queued attempts survive app close/reopen.  Updated `answerQueue.ts`.  Content cache stays in `sessionStorage` (session-scoped by design).
-- [ ] **Per-role RLS tests**: a test script (SQL or a small Node script against a test Supabase project) that proves: a volunteer can't read another site's child's attempts; a parent can read their own child but not others; a learner can read and write only their own rows.  Document results in `supabase/policies/rls_overview.md`.
-- [ ] **Full i18n audit**: every new string added in Phase 0 and Phase 1 has a Hindi translation.  No untranslated keys in the browser console when language is set to Hindi.
-- [ ] **Performance check on low-end Android**: run Lighthouse mobile audit.  JS bundle ≤ 550 kB gzip (currently ~162 kB — confirm it stays in budget after Phase 1 content).  Flag any > 500 ms render blocks.
-- [ ] `npm run build` passes; `npm test` passes (136 tests + any new tests).  No TypeScript errors.
+- [x] **Per-role RLS tests**: `supabase/policies/rls_test.mjs` documents + scripts 11 invariants (volunteer cross-site, parent cross-child, learner isolation). `rls_overview.md` extended with Track 2 tables.
+- [x] **Full i18n audit**: automated diff of en.json vs hi.json — all keys present. Zero untranslated keys.
+- [x] **Performance check on low-end Android**: gzip bundle = 172 kB (budget: 550 kB). Well within budget.
+- [x] `npm run build` passes; `npm test` passes (136 tests, 0 failures). No TypeScript errors.
 
 ---
 

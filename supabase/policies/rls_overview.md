@@ -64,3 +64,65 @@ Rationale: reference data is server-owned. Volunteers and learners consume it re
 - A learner reading another learner's progress.
 - A donor reading any user rows.
 - A child record with `consent = false` being visible to any volunteer other than the creator.
+
+---
+
+## Track 2 numeracy tables (migration 20260602000000)
+
+### numeracy_topics / numeracy_concepts / numeracy_items (content tables)
+
+| Operation | Who |
+|---|---|
+| SELECT | Any authenticated user |
+| INSERT / UPDATE / DELETE | `admin` only |
+
+Rationale: content is authored by admins; all users can read it to run the learning loop.
+
+### numeracy_learner_profile
+
+| Operation | Who |
+|---|---|
+| SELECT | admin: all; learner: own row; parent: own children; volunteer: site's children (consent gate) |
+| INSERT | volunteer (own site, consent = true); admin |
+| UPDATE | volunteer (own site); admin |
+
+### numeracy_placements
+
+| Operation | Who |
+|---|---|
+| SELECT | same as `numeracy_learner_profile` |
+| INSERT | volunteer (own site, consent gate); admin |
+
+Baseline and reassessment placements are written by volunteers at onboarding and periodic check-ins.
+
+### numeracy_mastery
+
+| Operation | Who |
+|---|---|
+| SELECT | admin; learner (own); parent (own children); volunteer (site's children, consent gate) |
+| INSERT / UPDATE | admin; learner (own rows) |
+
+Written by the learner as they complete concept practice sets.
+
+### numeracy_checktest_results
+
+Same role matrix as `numeracy_mastery`.
+
+Written by the learner when a topic check-test is completed.
+
+### numeracy_attempts
+
+| Operation | Who |
+|---|---|
+| SELECT | admin; learner (own); volunteer (site's children, consent gate) |
+| INSERT | admin; learner (own rows only) |
+
+Append-only attempt log; used for gap computation queries.
+
+### Key invariants (verify with rls_test.mjs)
+
+1. Volunteer at site A **cannot** read attempts for a child at site B.
+2. Parent **can** read their own child's mastery/attempts; **cannot** read another child's.
+3. Learner **can** read and write their own rows; **cannot** read another learner's rows.
+4. Donor (no policy) is denied on all Track 2 tables.
+5. A child without `consent = true` is invisible to any volunteer other than their creator.
