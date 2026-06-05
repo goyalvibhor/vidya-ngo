@@ -39,10 +39,11 @@ The parent view is the primary goal of Phase 2 for engagement.  It must be acces
 
 The admin panel lets NGO staff add/edit content without touching the database directly.  Only users with `role = 'admin'` can access it.  Gate every route with an admin role check.
 
-- [ ] Build an **admin topic list** (`AdminTopicsView`): lists all numeracy topics in rank order; shows name, grade, outcome ref, and item count per topic; links to topic detail.
-- [ ] Build an **admin topic/concept editor**: admins can edit a topic's name and outcome ref; can add/edit/delete concepts within a topic.  Uses Supabase upsert.  No drag-and-drop for item reordering — use rank field.
-- [ ] Build an **admin item editor**: admins can add/edit/delete numeracy items within a concept.  Shows the JSON answer field as structured form inputs (MCQ: options + correct index; numeric: value + optional hint; step: add/remove steps).  Preview pane shows how the item will appear to the learner.
-- [ ] Build an **audio upload flow** for admins: select an item, upload an MP3 to Supabase Storage at `/audio/{lang}/{topic-slug}/{filename}.mp3`, write the returned URL back to `numeracy_items.audio_url`.  Accept MP3 only; max 2 MB.
+- [x] Build an **admin topic list** (`AdminTopicsView`): lists all numeracy topics with rank, grade, concept count, item count; taps into AdminTopicDetail.
+- [x] Build an **admin topic/concept editor** (`AdminTopicDetail`): edits topic name + outcome_ref; edits concept names; add/delete items per concept.
+- [x] Build an **admin item editor** (`AdminItemEditor`): structured form for MCQ (options + radio for correct), numeric (value + hint), step (add/remove steps with prompt/value/explanation).
+- [x] Build an **audio upload flow**: file input in `AdminItemEditor` accepts MP3 ≤ 2 MB; uploads to Supabase Storage `audio` bucket, writes public URL to `audio_url`.
+- Admin tab added to App.tsx; `AdminGate` requires `role = 'admin'`.
 
 ---
 

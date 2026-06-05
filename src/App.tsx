@@ -7,11 +7,13 @@ import AssessmentView from './features/assessment/AssessmentView'
 import VolunteerView from './features/volunteer/VolunteerView'
 import SyncStatus from './features/learner/components/SyncStatus'
 import NumeracyTrack from './features/track2/NumeracyTrack'
+import AdminGate from './features/admin/AdminGate'
+import AdminTopicsView from './features/admin/AdminTopicsView'
 import { db, type ChildProfile } from './lib/db'
 
 const CURRENT_CHILD_KEY = 'vidya_current_child_id'
 
-type Tab = 'learn' | 'numeracy' | 'assess' | 'sessions'
+type Tab = 'learn' | 'numeracy' | 'assess' | 'sessions' | 'admin'
 
 export default function App() {
   const { t, i18n } = useTranslation()
@@ -60,11 +62,17 @@ export default function App() {
           </VolunteerGate>
         )}
 
+        {tab === 'admin' && (
+          <AdminGate>
+            <AdminTopicsView />
+          </AdminGate>
+        )}
+
         <nav
           className="fixed bottom-0 left-0 right-0 bg-white border-t border-primary/10 flex z-10"
           aria-label={t('nav.label')}
         >
-          {(['learn', 'numeracy', 'assess', 'sessions'] as const).map(tabName => (
+          {(['learn', 'numeracy', 'assess', 'sessions', 'admin'] as const).map(tabName => (
             <button
               key={tabName}
               className={`flex-1 min-h-touch flex flex-col items-center justify-center gap-1 py-2 text-xs transition-colors ${
