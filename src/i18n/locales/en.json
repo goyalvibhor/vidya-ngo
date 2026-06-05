@@ -121,6 +121,39 @@
     "failed": "Sync failed"
   },
   "track2": {
+    "placement": {
+      "grade_select_heading": "What class is {{name}} in?",
+      "grade_select_sub": "Choose the class {{name}} currently attends at school.",
+      "grade_n": "Class {{grade}}",
+      "consent_reminder_heading": "Confirm guardian consent",
+      "consent_reminder_body": "Before starting, make sure {{name}}'s parent or guardian has given permission to save their learning progress.",
+      "consent_confirmed": "Consent confirmed — start assessment",
+      "back": "Back",
+      "testing_heading": "Let's see what {{name}} knows",
+      "grade_level_label": "Grade {{grade}} level",
+      "check": "Check",
+      "try_next": "Moving on…",
+      "result_heading": "Assessment complete!",
+      "save_btn": "Save and start {{name}}'s learning",
+      "saving": "Saving…",
+      "saved_heading": "{{name}} is ready to learn!",
+      "saved_body": "The assessment is saved. Hand the phone to the child to begin.",
+      "error": "Something went wrong. Please check your connection.",
+      "try_again": "Try again",
+      "no_items_fallback": "No assessment questions are available yet. Based on your observation, what grade level is the child working at?",
+      "gap": {
+        "at_grade": "Working at grade level — fantastic!",
+        "gap_1": "One grade step behind — we'll close that gap quickly!",
+        "gap_2_plus": "We'll build from where you are now to where your class is. You've got this!",
+        "message_named": "{{name}} is ready to start closing the gap to Grade {{enrolledGrade}}!",
+        "demonstrated_label": "Current level",
+        "enrolled_label": "Class attending",
+        "grade_n": "Grade {{grade}}",
+        "progress_label": "Progress toward grade level",
+        "gap_n": "{{n}} grade gap to close",
+        "closed_n": "{{n}} grade gap closed!"
+      }
+    },
     "loop": {
       "loading": "Loading…",
       "error": "Something went wrong. Please try again.",

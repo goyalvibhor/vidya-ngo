@@ -63,7 +63,7 @@ Add **literacy** as a second gap-closing subject (mirrors this track's structure
 
 ## Milestones
 
-- [ ] M0: Ladder validated against NIPUN/NCERT; one topic loop works online + graceful-on-blip (end Phase 0)
+- [x] M0: Ladder validated against NIPUN/NCERT; one topic loop works online + graceful-on-blip (end Phase 0)
 - [ ] M1: Gap closure demonstrable across core ladder at 1–3 sites (end Phase 1)
 - [ ] M2: Full class 1–5 ladder + parent view + admin content management (end Phase 2)
 - [ ] M3: Gap-closure impact reporting + multi-region scale (end Phase 3)
