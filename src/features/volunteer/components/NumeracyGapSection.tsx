@@ -27,6 +27,7 @@ export default function NumeracyGapSection({ serverUserId }: Props) {
 
   async function load() {
     setLoading(true)
+    if (!supabase) { setLoading(false); return }
     try {
       const [profileRes, topicsRes, passedRes, placementRes] = await Promise.all([
         supabase

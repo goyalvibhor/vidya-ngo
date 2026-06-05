@@ -39,6 +39,7 @@ export default function NumeracyTrack({ child }: Props) {
 
   async function loadData() {
     setView('loading')
+    if (!supabase) return
     try {
       const [profileRes, topicsRes, passedRes] = await Promise.all([
         supabase

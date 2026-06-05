@@ -36,7 +36,7 @@ export default function ParentBriefing({ childName, enrolledGrade, demonstratedG
         <h2 className="text-xl font-strong text-primary">
           {t('track2.parent_briefing.heading')}
         </h2>
-        <AudioButton text={fullText} className="shrink-0" />
+        <AudioButton audioUrl={null} label={fullText} className="shrink-0" />
       </div>
 
       {/* Gap summary card */}
